@@ -8,6 +8,12 @@ public:
     vec3 point;
     vec3 normal;
     double t;
+    bool frontFace;
+
+    void SetFaceNormal(const ray& ray, const vec3& outwardNormal){
+        frontFace = dot(ray.direction(), outwardNormal) < 0;
+        normal = frontFace ? outwardNormal : -outwardNormal;
+    }
 };
 
 class Hittable {

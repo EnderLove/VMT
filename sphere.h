@@ -28,7 +28,8 @@ public:
 
         record.t = root;
         record.point = ray.pointAt(record.t);
-        record.normal = (record.point - center) / radius;
+        vec3 outwardNormal = (record.point - center) / radius;
+        record.SetFaceNormal(ray, outwardNormal);
 
         return true;
     }
