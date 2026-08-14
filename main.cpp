@@ -11,12 +11,12 @@ const int IMG_WIDTH  = 512;
 double hitSphere(const vec3& center, double radius, const ray& ray) {
     vec3 oc = center - ray.origin();
     auto a = dot(ray.direction(), ray.direction());
-    auto b = -2.0 * dot(ray.direction(), oc);
+    auto b = dot(ray.direction(), oc);
     auto c = dot(oc, oc) - radius * radius;
-    auto discriminant = b * b - 4 * a * c;
+    auto discriminant = b * b - a * c;
 
     if (discriminant < 0) return -1.0;
-    else return (-b - std::sqrt(discriminant)) / (2.0 * a);
+    else return (b - std::sqrt(discriminant)) / a;
 }
 
 vec3 rayColor(const ray& r) { 
