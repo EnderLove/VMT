@@ -1,42 +1,35 @@
 #include <iostream>
 #include <fstream>
+#include <memory>
 
-#include "ray.h" // Order of includes
-#include "vec3.h"
-#include "color.h"
+#include "rtgeneral.h"
+#include "hittable_list.h"
+#include "sphere.h"
+
 
 const double ASPECT_RATIO = 16.0 / 9.0;
 const int IMG_WIDTH  = 512;
 
-double hitSphere(const vec3& center, double radius, const ray& ray) {
-    vec3 oc = center - ray.origin();
-    auto a = dot(ray.direction(), ray.direction());
-    auto b = dot(ray.direction(), oc);
-    auto c = dot(oc, oc) - radius * radius;
-    auto discriminant = b * b - a * c;
-
-    if (discriminant < 0) return -1.0;
-    else return (b - std::sqrt(discriminant)) / a;
-}
-
-vec3 rayColor(const ray& r) { 
-    auto t = hitSphere(vec3(0.0, 0.0, -1.0), 0.5, r);
-
-    if (t > 0.0) {
-        vec3 N = unitVec(r.pointAt(t) - vec3(0.0, 0.0, -1.0));
-        return 0.5 * vec3(N.X() + 1, N.Y() + 1, N.Z() + 1);
+vec3 rayColor(const ray& r, const Hittable& world) { 
+    HitRecord record;
+    if (world.Hit(r, 0, infinity, record)){
+        return 0.5 * (record.normal + vec3(1.0, 1.0, 1.0));
     }
 
     vec3 unitDirection = unitVec(r.direction());
     auto a = 0.5 * (unitDirection.Y() + 1.0);
-
-    return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0); // LERP 
+    return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
 }
 
 int main(){
     // Image 
     int imageHeight = int(IMG_WIDTH / ASPECT_RATIO); // Cast to int because images have int dimensions
     imageHeight = (imageHeight < 1) ? 1 : imageHeight; // Just to verify that is at least one :p
+
+    // World 
+    HittableList world;
+    world.Add(std::make_shared<Sphere>(vec3(0.0, 0.0, -1.0), 0.5));
+    world.Add(std::make_shared<Sphere>(vec3(0.0, -100.5, -1.0), 100));
 
     // The viewport has real numbers so we do not care about integers this is just a virtual thing
     //Camera
@@ -67,7 +60,7 @@ int main(){
             auto rayDirection = pixelCenter - cameraCenter;
             ray r(cameraCenter, rayDirection);
 
-            auto pixelColor = rayColor(r); 
+            auto pixelColor = rayColor(r, world); 
             writeColor(ppmFile, pixelColor);
         }
     }
