@@ -2,6 +2,7 @@
 #define HITTABLE_H
 
 #include "ray.h"
+#include "interval.h"
 
 class HitRecord {
 public:
@@ -19,7 +20,8 @@ public:
 class Hittable {
 public:
     virtual ~Hittable() = default;
-    virtual bool Hit(const ray& ray, double rayTMin, double rayTMax, HitRecord& record) const = 0;
+    //virtual bool Hit(const ray& ray, double rayTMin, double rayTMax, HitRecord& record) const = 0;
+    virtual bool Hit(const ray& ray, Interval rayT, HitRecord& record) const = 0;
 };
 
 #endif // HITTABLE_H!

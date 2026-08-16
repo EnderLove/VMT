@@ -2,6 +2,7 @@
 #define HITTABLE_LIST_H
 
 #include "hittable.h"
+#include "interval.h"
 
 #include <memory>
 #include <vector>
@@ -19,13 +20,13 @@ public:
         objects.push_back(object);
     }
 
-    virtual bool Hit(const ray& ray, double rayTMin, double rayTMax, HitRecord& record) const override {
+    virtual bool Hit(const ray& ray, Interval rayT, HitRecord& record) const override {
         HitRecord tempRec;
         bool hitAnything = false;
-        auto closestSoFar = rayTMax;
+        auto closestSoFar = rayT.max;
 
         for (const auto& object : objects) {
-            if (object->Hit(ray, rayTMin, closestSoFar, tempRec)) {
+            if (object->Hit(ray, Interval(rayT.min, closestSoFar) , tempRec)) {
                 hitAnything = true;
                 closestSoFar = tempRec.t;
                 record = tempRec;

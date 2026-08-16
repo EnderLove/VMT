@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <limits>
 #include <memory>
 
 #include "rtgeneral.h"
@@ -12,7 +13,7 @@ const int IMG_WIDTH  = 512;
 
 vec3 rayColor(const ray& r, const Hittable& world) { 
     HitRecord record;
-    if (world.Hit(r, 0, infinity, record)){
+    if (world.Hit(r, Interval(0, infinity), record)){
         return 0.5 * (record.normal + vec3(1.0, 1.0, 1.0));
     }
 
