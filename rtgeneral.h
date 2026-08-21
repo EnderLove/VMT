@@ -7,7 +7,6 @@
 #include <iostream>
 #include <memory>
 
-#include "color.h"
 #include "ray.h"
 #include "vec3.h"
 

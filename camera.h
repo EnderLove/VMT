@@ -2,6 +2,8 @@
 #define CAMERA_H
 
 #include "hittable.h"
+#include "color.h"
+#include "rtgeneral.h"
 #include "vec3.h"
 
 //const double ASPECT_RATIO = 16.0 / 9.0;
@@ -11,6 +13,7 @@ class Camera {
 public:
     double aspectRatio = 1.0;
     int imageWidth = 100;
+    int samplesPerPixel = 10; // This the count the random samples for each pixel 
 
 public:
     void Render(const Hittable& world) {
@@ -22,12 +25,13 @@ public:
         for (int j = 0; j < imageHeight; j++){
             std::clog << "\rScanlines remaining: " << (imageHeight - j) << ' ' << std::flush;
             for (int i = 0; i < imageWidth; i++){
-                auto pixelCenter = initialVpPixel + (i * pxDelta_u) + (j * pxDelta_v);
-                auto rayDirection = pixelCenter - center;
-                ray r(center, rayDirection);
+                vec3 pixelColor(0.0, 0.0, 0.0);
 
-                auto pixelColor = RayColor(r, world); 
-                writeColor(ppmFile, pixelColor);
+                for (int sample = 0; sample < samplesPerPixel; sample++){
+                    ray r = GetRay(i, j);
+                    pixelColor += RayColor(r, world);
+                } 
+                writeColor(ppmFile, pixelSamplesScale * pixelColor);
             }
         }
         std::clog << "\rDone.                              \n";
@@ -38,6 +42,8 @@ private:
     void Initialize() {
         imageHeight = int(imageWidth / aspectRatio);
         imageHeight = (imageHeight < 1) ? 1 : imageHeight;
+
+        pixelSamplesScale = 1.0 / samplesPerPixel;
 
         center = vec3(0.0, 0.0, 0.0);
 
@@ -58,6 +64,20 @@ private:
         initialVpPixel = viewportUpperLeft + 0.5 * (pxDelta_u + pxDelta_v);
     }
 
+    ray GetRay(int i, int j) const {
+        auto offset = SampleSquare();
+        auto pixelSample = initialVpPixel + ((i + offset.X()) * pxDelta_u) + ((j + offset.Y()) * pxDelta_v);
+
+        auto rayOrigin = center;
+        auto rayDirection = pixelSample - rayOrigin;
+
+        return ray(rayOrigin, rayDirection);
+    }
+
+    vec3 SampleSquare() const {
+        return vec3(RandomDouble() - 0.5, RandomDouble() - 0.5, 0.0);
+    }
+
     vec3 RayColor(const ray& ray, const Hittable& world) const {
         HitRecord record;
 
@@ -73,6 +93,7 @@ private:
 
 private:
     int imageHeight;
+    double pixelSamplesScale;
     vec3 center;
     vec3 initialVpPixel; // Location of pixel (0, 0)
     vec3 pxDelta_u;
