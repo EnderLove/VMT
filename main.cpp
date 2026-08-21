@@ -11,6 +11,7 @@ int main(){
     world.Add(std::make_shared<Sphere>(vec3(0.0, -100.5, -1.0), 100));
     world.Add(std::make_shared<Sphere>(vec3(1.5, -1.0, -2.0), 1));
     world.Add(std::make_shared<Sphere>(vec3(-1.5, -0.6, -2.0), 1));
+    world.Add(std::make_shared<Sphere>(vec3(1.5, 1.6, -4.0), 1));
 
     Camera camera;
 

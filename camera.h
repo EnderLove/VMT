@@ -67,7 +67,8 @@ private:
 
         vec3 unitDirection = unitVec(ray.direction());
         auto a = 0.5 * (unitDirection.Y() + 1.0);
-        return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
+        //return (1.0 - a) * vec3(0.0, 0.0, 0.0) + a * vec3(0.5, 0.7, 1.0);
+        return vec3(0.0, 0.0, 0.0); 
     }
 
 private:
