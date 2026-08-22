@@ -7,7 +7,7 @@
 
 int main(){
     HittableList world;
-    world.Add(std::make_shared<Sphere>(vec3(0.0, -0.8, -1.0), 0.5));
+    world.Add(std::make_shared<Sphere>(vec3(0.0, 0.1, -1.2), 0.5));
     world.Add(std::make_shared<Sphere>(vec3(0.0, -100.5, -1.0), 100));
     world.Add(std::make_shared<Sphere>(vec3(1.5, -1.0, -2.0), 1));
     world.Add(std::make_shared<Sphere>(vec3(-1.5, -0.6, -2.0), 1));
@@ -16,8 +16,8 @@ int main(){
     Camera camera;
 
     camera.aspectRatio = 16.0 / 9.0;
-    camera.imageWidth = 400;
-    camera.samplesPerPixel = 100;
+    camera.imageWidth = 1600;
+    camera.samplesPerPixel = 1;
 
     camera.Render(world);
 }

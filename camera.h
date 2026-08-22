@@ -78,17 +78,19 @@ private:
         return vec3(RandomDouble() - 0.5, RandomDouble() - 0.5, 0.0);
     }
 
-    vec3 RayColor(const ray& ray, const Hittable& world) const {
+    vec3 RayColor(const ray& r, const Hittable& world) const {
         HitRecord record;
 
-        if (world.Hit(ray, Interval(0, infinity), record)){
-            return 0.5 * (record.normal + vec3(1.0, 1.0, 1.0));
+        if (world.Hit(r, Interval(0, infinity), record)){
+            vec3 direction = RandomOnHemisphere(record.normal);
+            return 0.5 * RayColor(ray(record.point, direction), world);
+            //return 0.5 * (record.normal + vec3(1.0, 1.0, 1.0));
         }
 
-        vec3 unitDirection = unitVec(ray.direction());
+        vec3 unitDirection = unitVec(r.direction());
         auto a = 0.5 * (unitDirection.Y() + 1.0);
-        //return (1.0 - a) * vec3(0.0, 0.0, 0.0) + a * vec3(0.5, 0.7, 1.0);
-        return vec3(0.0, 0.0, 0.0); 
+        return (1.0 - a) * vec3(0.0, 0.0, 0.0) + a * vec3(0.7, 0.9, 1.0);
+        //return vec3(0.0, 0.0, 0.0); 
     }
 
 private:

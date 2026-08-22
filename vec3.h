@@ -4,6 +4,8 @@
 #include <cmath>
 #include <iostream>
 
+#include "rtgeneral.h"
+
 class vec3 {
 public:
     double e[3];
@@ -39,6 +41,9 @@ public:
 
     double Length() const { return std::sqrt(LengthSquared()); }
     double LengthSquared() const { return (e[0] * e[0]) + (e[1] * e[1]) + (e[2] * e[2]); }
+
+    static vec3 random() { return vec3(RandomDouble(), RandomDouble(), RandomDouble()); } 
+    static vec3 random(double min, double max) { return vec3(RandomDouble(min, max), RandomDouble(min, max), RandomDouble(min, max)); }
 };
 
 using point3 = vec3;
@@ -80,5 +85,25 @@ inline vec3 cross (const vec3& u, const vec3& v) {
 }
 
 inline vec3 unitVec(const vec3& v) { return v / v.Length(); }
+
+inline vec3 RandomUnitVector() {
+    while (true) {
+        auto p = vec3::random(-1, 1);
+        auto lensq = p.LengthSquared();
+        if (1e-160 < lensq && lensq <= 1){
+            return p / sqrt(lensq);
+        }
+    }
+}
+
+inline vec3 RandomOnHemisphere(const vec3& normal) {
+    vec3 onUnitSphere = RandomUnitVector();
+    if (dot(onUnitSphere, normal) > 0.0) {
+        return onUnitSphere;
+    }
+    else {
+        return -onUnitSphere;
+    }
+}
 
 #endif // VEC3_H!
