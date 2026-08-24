@@ -14,6 +14,7 @@ public:
     double aspectRatio = 1.0;
     int imageWidth = 100;
     int samplesPerPixel = 10; // This the count the random samples for each pixel 
+    int maxDepth = 10; // Number of maximun ray bounces 
 
 public:
     void Render(const Hittable& world) {
@@ -29,7 +30,7 @@ public:
 
                 for (int sample = 0; sample < samplesPerPixel; sample++){
                     ray r = GetRay(i, j);
-                    pixelColor += RayColor(r, world);
+                    pixelColor += RayColor(r, maxDepth, world);
                 } 
                 writeColor(ppmFile, pixelSamplesScale * pixelColor);
             }
@@ -78,18 +79,22 @@ private:
         return vec3(RandomDouble() - 0.5, RandomDouble() - 0.5, 0.0);
     }
 
-    vec3 RayColor(const ray& r, const Hittable& world) const {
+    vec3 RayColor(const ray& r, int depth, const Hittable& world) const {
+        if (depth <= 0) return vec3(0.0, 0.0, 0.0);
+
         HitRecord record;
 
-        if (world.Hit(r, Interval(0, infinity), record)){
-            vec3 direction = RandomOnHemisphere(record.normal);
-            return 0.5 * RayColor(ray(record.point, direction), world);
+        if (world.Hit(r, Interval(0.001, infinity), record)){
+            //vec3 direction = RandomOnHemisphere(record.normal);
+            vec3 direction = record.normal + RandomUnitVector();
+            return 0.5 * RayColor(ray(record.point, direction), depth - 1, world);
             //return 0.5 * (record.normal + vec3(1.0, 1.0, 1.0));
         }
 
         vec3 unitDirection = unitVec(r.direction());
         auto a = 0.5 * (unitDirection.Y() + 1.0);
-        return (1.0 - a) * vec3(0.0, 0.0, 0.0) + a * vec3(0.7, 0.9, 1.0);
+        return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
+        //return (1.0 - a) * vec3(0.8, 0.8, 1.0) + a * vec3(0.7, 0.2, 0.5);
         //return vec3(0.0, 0.0, 0.0); 
     }
 
