@@ -19,6 +19,9 @@ public:
 
     virtual bool Scatter(const ray& rayIn, const HitRecord& record, vec3& attunuation, ray& scattered) const override {
         auto scatteredDirection = record.normal + RandomUnitVector();
+    
+        if (scatteredDirection.NearZero()) scatteredDirection = record.normal;
+
         scattered = ray(record.point, scatteredDirection);
         attunuation = albedo;
         return true;
