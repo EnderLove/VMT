@@ -11,13 +11,21 @@ const double COLOR_R = 256; // COLOR RANGE
 
 using color = vec3; 
 
+inline double linearToGamma(double linearComponent) {
+    if (linearComponent > 0) return std::sqrt(linearComponent);
+    return 0;
+}
+
 inline void writeColor(std::ofstream& out, const color& pixelColor) {
     auto r = pixelColor.X();
     auto g = pixelColor.Y();
     auto b = pixelColor.Z();
 
+    r = linearToGamma(r);
+    g = linearToGamma(g);
+    b = linearToGamma(b);
+
     // Translation from [0, 1] to [0, 255]
-    
     static const Interval intensity(0.000, 0.999);
 
     int rbyte = int(COLOR_R * intensity.clamp(r));
