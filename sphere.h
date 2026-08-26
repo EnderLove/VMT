@@ -31,6 +31,7 @@ public:
         record.point = ray.pointAt(record.t);
         vec3 outwardNormal = (record.point - center) / radius;
         record.SetFaceNormal(ray, outwardNormal);
+        record.material = material;
 
         return true;
     }
@@ -38,6 +39,7 @@ public:
 private:
     vec3 center;
     double radius;
+    std::shared_ptr<Material> material;
 };
 
 #endif // SPHERE_H!

@@ -4,10 +4,13 @@
 #include "ray.h"
 #include "interval.h"
 
+class Material;
+
 class HitRecord {
 public:
     vec3 point;
     vec3 normal;
+    std::shared_ptr<Material> material; // reference to the material of the object 
     double t;
     bool frontFace;
 
