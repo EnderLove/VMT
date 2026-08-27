@@ -7,7 +7,7 @@
 
 class Sphere : public Hittable {
 public:
-    Sphere(const vec3& center, double radius) : center(center), radius(std::fmax(0, radius)) {}
+    Sphere(const vec3& center, double radius, std::shared_ptr<Material> material) : center(center), radius(std::fmax(0, radius)), material(material) {}
 
     virtual bool Hit(const ray& ray, Interval rayT, HitRecord& record) const override {
         vec3 oc = center - ray.origin();

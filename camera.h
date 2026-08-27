@@ -5,6 +5,7 @@
 #include "color.h"
 #include "rtgeneral.h"
 #include "vec3.h"
+#include "material.h"
 
 //const double ASPECT_RATIO = 16.0 / 9.0;
 //const int IMG_WIDTH  = 512;
@@ -85,10 +86,12 @@ private:
         HitRecord record;
 
         if (world.Hit(r, Interval(0.001, infinity), record)){
-            //vec3 direction = RandomOnHemisphere(record.normal);
-            vec3 direction = record.normal + RandomUnitVector();
-            return 0.5 * RayColor(ray(record.point, direction), depth - 1, world);
-            //return 0.5 * (record.normal + vec3(1.0, 1.0, 1.0));
+            ray scattered;
+            color attenuation;
+
+            if (record.material->Scatter(r, record, attenuation, scattered))
+                return attenuation * RayColor(scattered, depth - 1, world);
+            return vec3(0.0, 0.0, 0.0);
         }
 
         vec3 unitDirection = unitVec(r.direction());
