@@ -111,4 +111,6 @@ inline vec3 RandomOnHemisphere(const vec3& normal) {
     }
 }
 
+inline vec3 Reflect(const vec3& v, const vec3& n) { return v - 2 * dot(v, n) * n; } // Vector reflection 
+
 #endif // VEC3_H!
