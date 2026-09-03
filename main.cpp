@@ -9,24 +9,30 @@
 int main(){
     HittableList world;
 
-    auto matLamber01 = std::make_shared<Lambertian>(vec3(0.8, 0.8, 0.0));
+    auto matLamber01 = std::make_shared<Lambertian>(vec3(0.8, 0.4, 0.0));
     auto matLamber02 = std::make_shared<Lambertian>(vec3(0.1, 0.2, 0.5));
-    auto matMetal01 = std::make_shared<Metal>(vec3(0.8, 0.8, 0.8));
-    auto matMetal02= std::make_shared<Metal>(vec3(0.8, 0.6, 0.2));
+    auto matMetal01 = std::make_shared<Metal>(vec3(0.8, 0.3, 0.2), 1.0);
+    auto matMetal02 = std::make_shared<Metal>(vec3(0.8, 0.6, 0.2), 0.15);
+    auto matMetal03 = std::make_shared<Metal>(vec3(0.7, 0.7, 0.7), 0.0);
+    auto matGlass = std::make_shared<Dielectric>(2.2); 
 
-    auto temp = new Metal(vec3(0.0, 0.0, 0.0));
 
-    world.Add(std::make_shared<Sphere>(vec3(0.0, 0.0, -1.2), 0.5, matLamber02));
-    world.Add(std::make_shared<Sphere>(vec3(0.0, -100.5, -1.0), 100, matLamber01));
-    world.Add(std::make_shared<Sphere>(vec3(1.5, 0.5, -2.0), 1, matMetal01));
-    world.Add(std::make_shared<Sphere>(vec3(-1.5, 0.2, -2.0), 0.7, matMetal02));
-    world.Add(std::make_shared<Sphere>(vec3(1.0, -0.3, -1.2), 0.2, matMetal01));
+    auto temp = new Metal(vec3(0.0, 0.0, 0.0), 1.0);
+
+    //world.Add(std::make_shared<Sphere>(vec3(0.0, 0.0, -1.2), 0.5, matLamber02)); // Center sphere
+    world.Add(std::make_shared<Sphere>(vec3(0.0, 0.0, -1.2), 0.5, matGlass)); // Center sphere
+    //world.Add(std::make_shared<Sphere>(vec3(0.0, -100.5, -1.0), 100, matLamber01));
+    world.Add(std::make_shared<Sphere>(vec3(0.0, -100.5, -1.0), 100, matMetal01)); // Floor
+    world.Add(std::make_shared<Sphere>(vec3(1.5, 0.5, -2.0), 1, matMetal03)); // Back right 
+    world.Add(std::make_shared<Sphere>(vec3(-1.5, 0.2, -2.0), 0.7, matMetal02)); // left sphere
+    //world.Add(std::make_shared<Sphere>(vec3(-1.5, 5.0, -5.0), 5.0, matMetal03));
+    world.Add(std::make_shared<Sphere>(vec3(1.0, -0.3, -1.2), 0.2, matMetal03)); // front right
 
     Camera camera;
 
     camera.aspectRatio = 16.0 / 9.0;
-    camera.imageWidth = 400;
-    camera.samplesPerPixel = 100;
+    camera.imageWidth = 800;
+    camera.samplesPerPixel = 10;
     camera.maxDepth = 50;
 
     camera.Render(world);

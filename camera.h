@@ -53,6 +53,9 @@ private:
         auto focalLenght = 1.0;
         auto viewportHeight = 2.0;
         auto viewportWidth = viewportHeight * (double(imageWidth) / imageHeight);
+        
+        //viewportWidth = 2.0;
+        //viewportHeight = viewportWidth / (double(imageWidth) / imageHeight); // Inversing the fov 
 
         auto viewport_u = vec3(viewportWidth, 0.0, 0.0);
         auto viewport_v = vec3(0.0, -viewportHeight, 0.0);
@@ -96,7 +99,7 @@ private:
 
         vec3 unitDirection = unitVec(r.direction());
         auto a = 0.5 * (unitDirection.Y() + 1.0);
-        return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.5, 0.7, 1.0);
+        return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.2, 0.4, 1.0);
         //return (1.0 - a) * vec3(0.8, 0.8, 1.0) + a * vec3(0.7, 0.2, 0.5);
         //return vec3(0.0, 0.0, 0.0); 
     }

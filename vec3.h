@@ -112,5 +112,12 @@ inline vec3 RandomOnHemisphere(const vec3& normal) {
 }
 
 inline vec3 Reflect(const vec3& v, const vec3& n) { return v - 2 * dot(v, n) * n; } // Vector reflection 
+                                                                                          
+inline vec3 Refract(const vec3& uv, const vec3& n, double etai_over_etat) {
+    auto cosTheta = std::fmin(dot(-uv, n), 1.0);
+    vec3 rOutPerpendicullar = etai_over_etat * (uv + cosTheta * n);
+    vec3 rOutParallel = -std::sqrt(std::fabs(1.0 - rOutPerpendicullar.LengthSquared())) * n;
+    return rOutParallel + rOutPerpendicullar;
+}
 
 #endif // VEC3_H!

@@ -33,10 +33,12 @@ private:
 
 class Metal : public Material {
 public:
-    Metal(const vec3 albedo) : albedo(albedo) {}
+    Metal(const vec3 albedo, const double fuzz) : albedo(albedo), fuzz(fuzz > 1 ? 1 : fuzz) {}
 
     virtual bool Scatter(const ray& rayIn, const HitRecord& record, vec3& attenuation, ray& scattered) const override {
         auto reflectedRay = Reflect(rayIn.direction(), record.normal);
+        reflectedRay = unitVec(reflectedRay) + (fuzz * RandomUnitVector());
+
         scattered = ray(record.point, reflectedRay);
         attenuation = albedo;
         return true;
@@ -44,6 +46,26 @@ public:
 
 private:
     vec3 albedo;
+    double fuzz;
+};
+
+class Dielectric : public Material {
+public:
+    Dielectric(const double refractionIndex) : refractionIndex(refractionIndex) {}
+
+    virtual bool Scatter(const ray& rayIn, const HitRecord& record, vec3& attenuation, ray& scattered) const override {
+        attenuation = vec3(1.0, 1.0, 1.0);
+        double ri = record.frontFace ? (1.0 / refractionIndex) : refractionIndex;
+
+        vec3 unitDirection = unitVec(rayIn.direction());
+        vec3 refracted = Refract(unitDirection, record.normal, ri);
+
+        scattered = ray(record.point, refracted);
+        return true;
+    }
+
+private:
+    double refractionIndex;
 };
 
 #endif // MATERIAL_H!
