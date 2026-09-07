@@ -6,6 +6,7 @@
 #include "rtgeneral.h"
 #include "vec3.h"
 #include "material.h"
+#include <string>
 
 //const double ASPECT_RATIO = 16.0 / 9.0;
 //const int IMG_WIDTH  = 512;
@@ -18,9 +19,11 @@ public:
     int maxDepth = 10; // Number of maximun ray bounces 
 
 public:
-    void Render(const Hittable& world) {
+    void Render(const Hittable& world, int fileIndex) {
         Initialize();
-        std::ofstream ppmFile("out.ppm", std::ios::out);
+        std::string filename = "out" + std::to_string(fileIndex) + ".ppm";
+        std::ofstream ppmFile(filename, std::ios::out);
+        //std::ofstream ppmFile("out.ppm", std::ios::out);
 
         ppmFile << "P3\n" << imageWidth << ' ' << imageHeight << "\n255\n";
 

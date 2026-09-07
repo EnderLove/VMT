@@ -58,9 +58,19 @@ public:
         double ri = record.frontFace ? (1.0 / refractionIndex) : refractionIndex;
 
         vec3 unitDirection = unitVec(rayIn.direction());
-        vec3 refracted = Refract(unitDirection, record.normal, ri);
 
-        scattered = ray(record.point, refracted);
+        double cosTheta = std::fmin(dot(-unitDirection, record.normal), 1.0);
+        double sinTheta = std::sqrt(1.0 - cosTheta * cosTheta);
+
+        bool cannotRefract = ri * sinTheta > 1.0;
+        vec3 direction;
+
+        if (cannotRefract)
+            direction = Reflect(unitDirection, record.normal);
+        else
+            direction = Refract(unitDirection, record.normal, ri);        
+
+        scattered = ray(record.point, direction);
         return true;
     }
 
