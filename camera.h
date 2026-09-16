@@ -18,6 +18,11 @@ public:
     int samplesPerPixel = 10; // This the count the random samples for each pixel 
     int maxDepth = 10; // Number of maximun ray bounces 
 
+    double vfov = 90.0;
+    vec3 lookFrom = vec3(0.0, 0.0, 0.0);
+    vec3 lookAt   = vec3(0.0, 0.0, -1.0);
+    vec3 vUp      = vec3(0.0, 1.0, 0.0);
+
 public:
     void Render(const Hittable& world, int fileIndex) {
         Initialize();
@@ -50,24 +55,27 @@ private:
 
         pixelSamplesScale = 1.0 / samplesPerPixel;
 
-        center = vec3(0.0, 0.0, 0.0);
+        center = lookFrom;
 
         // Viewport dimensions 
-        auto focalLenght = 1.0;
-        auto viewportHeight = 2.0;
+        auto focalLenght = (lookFrom - lookAt).Length();
+        auto theta = DegreesToRadians(vfov);
+        auto h = std::tan(theta / 2);
+        auto viewportHeight = 2.0 * h * focalLenght;
         auto viewportWidth = viewportHeight * (double(imageWidth) / imageHeight);
-        
-        //viewportWidth = 2.0;
-        //viewportHeight = viewportWidth / (double(imageWidth) / imageHeight); // Inversing the fov 
 
-        auto viewport_u = vec3(viewportWidth, 0.0, 0.0);
-        auto viewport_v = vec3(0.0, -viewportHeight, 0.0);
+        w = unitVec(lookFrom - lookAt);
+        u = unitVec(cross(vUp, w));
+        v = cross(w, u);
+
+        auto viewport_u = viewportWidth * u; 
+        auto viewport_v = viewportHeight * -v; 
 
         // Deltas 
         pxDelta_u = viewport_u / imageWidth;
         pxDelta_v = viewport_v / imageHeight;
 
-        auto viewportUpperLeft = center - vec3(0.0, 0.0, focalLenght) - viewport_u / 2 - viewport_v / 2;
+        auto viewportUpperLeft = center - (focalLenght * w) - viewport_u / 2 - viewport_v / 2;
 
         initialVpPixel = viewportUpperLeft + 0.5 * (pxDelta_u + pxDelta_v);
     }
@@ -94,15 +102,21 @@ private:
         if (world.Hit(r, Interval(0.001, infinity), record)){
             ray scattered;
             color attenuation;
+            color emmited;
 
+            emmited = record.material->Emmited();
             if (record.material->Scatter(r, record, attenuation, scattered))
-                return attenuation * RayColor(scattered, depth - 1, world);
-            return vec3(0.0, 0.0, 0.0);
+                return emmited + attenuation * RayColor(scattered, depth - 1, world);
+            else 
+                return emmited;
+            //return vec3(0.0, 0.0, 0.0);
         }
+
+        return vec3(0.01, 0.01, 0.015) * 0.4;
 
         vec3 unitDirection = unitVec(r.direction());
         auto a = 0.5 * (unitDirection.Y() + 1.0);
-        return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.2, 0.4, 1.0);
+        return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.2, 0.1, 1.0);
         //return (1.0 - a) * vec3(0.8, 0.8, 1.0) + a * vec3(0.7, 0.2, 0.5);
         //return vec3(0.0, 0.0, 0.0); 
     }
@@ -114,6 +128,8 @@ private:
     vec3 initialVpPixel; // Location of pixel (0, 0)
     vec3 pxDelta_u;
     vec3 pxDelta_v;
+
+    vec3 u, v, w; // frame basis vectors
 };
 
 #endif // CAMERA_H!
