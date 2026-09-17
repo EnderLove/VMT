@@ -24,11 +24,11 @@ public:
     vec3 vUp      = vec3(0.0, 1.0, 0.0);
 
 public:
-    void Render(const Hittable& world, int fileIndex) {
+    void Render(const Hittable& world) {
         Initialize();
-        std::string filename = "out" + std::to_string(fileIndex) + ".ppm";
-        std::ofstream ppmFile(filename, std::ios::out);
-        //std::ofstream ppmFile("out.ppm", std::ios::out);
+        //std::string filename = "out" + std::to_string(fileIndex) + ".ppm";
+        //std::ofstream ppmFile(filename, std::ios::out);
+        std::ofstream ppmFile("out.ppm", std::ios::out);
 
         ppmFile << "P3\n" << imageWidth << ' ' << imageHeight << "\n255\n";
 

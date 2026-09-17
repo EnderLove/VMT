@@ -18,8 +18,8 @@ static uint64_t Counter() {
 int main(){
     HittableList world;
 
-        auto matLamber01 = std::make_shared<Lambertian>(vec3(1.0, 0.0, 1.0));
-        auto matLamber02 = std::make_shared<Lambertian>(vec3(0.1, 0.2, 0.5));
+        auto matLamber01 = std::make_shared<Lambertian>(vec3(0.9, 0.8, 0.9));
+        auto matLamber02 = std::make_shared<Lambertian>(vec3(0.3, 0.3, 0.3));
         auto matMetal01 = std::make_shared<Metal>(vec3(0.5, 0.5, 0.5), 1.0);
         auto matMetal02 = std::make_shared<Metal>(vec3(0.7, 0.7, 0.9), 0.05);
         auto matMetal03 = std::make_shared<Metal>(vec3(0.7, 0.7, 0.7), 0.0);
@@ -30,6 +30,8 @@ int main(){
         auto matAirBlue  = std::make_shared<Dielectric>(vec3(0.7, 0.7, 1.0), 1.50); 
         auto matAirRed   = std::make_shared<Dielectric>(vec3(1.0, 0.7, 0.7), 1.50); 
         auto matAirPink  = std::make_shared<Dielectric>(vec3(1.0, 0.7, 1.0), 1.50); 
+        
+        auto air = std::make_shared<Dielectric>(vec3(1.0, 1.0, 1.0), 1.0); 
 
 
     double bubblePosIncrement = 1.4 / 120.0;
@@ -37,13 +39,11 @@ int main(){
    
     uint64_t start = Counter();
 
-    for (int i = 0; i < 120; i++){
+    //for (int i = 0; i < 120; i++){
         //printf("%f", 1.0 + double(i / 20.0));
-        //auto matGlass = std::make_shared<Dielectric>(3.95 + double(i / 20.0)); 
-             bubblePos += (double)bubblePosIncrement;
 
+    /*
         world.Add(std::make_shared<Sphere>(vec3(0.0, -100.5, -1.0), 100, matLamber01)); // Floor
-        
         world.Add(std::make_shared<Sphere>(vec3(-8, 8, 0.0), 5, diffLight)); // Big sun 
       
         float bubbleSize = 0.3;
@@ -54,14 +54,26 @@ int main(){
          
         world.Add(std::make_shared<Sphere>(vec3(-1.5, 1.8, -3.0), 2, matMetal03)); // Back right 
         world.Add(std::make_shared<Sphere>(vec3(-3.9, -1.0, 1.5), 2, matMetal02)); // Back right 
+    */
+
+        world.Add(std::make_shared<Sphere>(vec3(0.0, 7, -7.0), 5, diffLight)); // Sun
+        world.Add(std::make_shared<Sphere>(vec3(0.0, -100.0, 0.0), 100, matLamber01)); // Floor
         
-        //world.Add(std::make_shared<Sphere>(vec3( 0.0, -0.2,  1.0), 0.25, matAirPink)); // Air
-        
+        world.Add(std::make_shared<Sphere>(vec3( 402.5, 0.0, 0.0), 400, matLamber02)); // Floor
+        world.Add(std::make_shared<Sphere>(vec3(-402.5, 0.0, 0.0), 400, matLamber02)); // Floor
+                                                                                            
+        world.Add(std::make_shared<Sphere>(vec3(1.5, 1.0, 0.0), 1, matAirPink)); // sphere
+        world.Add(std::make_shared<Sphere>(vec3(1.5, 1.0, 0.0), 0.90, air)); // sphere
+
+        world.Add(std::make_shared<Sphere>(vec3(0.0, 0.3, 0.5), 0.3, matAirRed)); // sphere
+        world.Add(std::make_shared<Sphere>(vec3(0.0, 0.3, 0.5), 0.29, air)); // sphere
+
+
         Camera camera;
 
         camera.aspectRatio = 16.0 / 9.0;
-        camera.imageWidth =     400;
-        camera.samplesPerPixel = 100;
+        camera.imageWidth = 400;
+        camera.samplesPerPixel = 10;
         camera.maxDepth = 50;
 
         camera.vfov = 65;
@@ -70,24 +82,28 @@ int main(){
         float y = -0.2;
         float z = 1.0;
 
-        float angle = DEG_TO_RAD(i);
+        x = 2;
+        y = 2.5;
+        z = 3.0;
+
+        float angle = 0;
 
         float xr = x * cos(angle) + z * sin(angle);
         float yr = y;
         float zr = x * -sin(angle) + z * cos(angle);
 
-        camera.lookFrom = vec3(xr, yr, zr);
-        camera.lookAt = vec3(0, 0.0, 0.0);
+        camera.lookFrom = vec3(x, y, z);
+        camera.lookAt = vec3(2, 0.0, 0.0);
         camera.vUp = vec3(0, 1, 0);
 
         /////////////////////////////////////////////////
-        camera.Render(world, i);
+        camera.Render(world);
 
-        printf("FRAME %2d DONE\n", i);
+        //printf("FRAME %2d DONE\n", i);
         printf("VEC3[%2f %2f %2f]", xr, yr, zr);
 
         world.Clear();
-    }
+    //}
     
     uint64_t end  = Counter();
     printf("\nTIME: %f\n", (end - start) / 1e9);
