@@ -91,6 +91,13 @@ inline vec3 cross (const vec3& u, const vec3& v) {
 
 inline vec3 unitVec(const vec3& v) { return v / v.Length(); }
 
+inline vec3 RandomInUnitDisk() {
+    while (true) {
+        vec3 p = vec3(RandomDouble(-1, 1), RandomDouble(-1, 1), 0.0);
+        if (p.LengthSquared() < 1) return p;
+    }
+}
+
 inline vec3 RandomUnitVector() {
     while (true) {
         auto p = vec3::random(-1, 1);

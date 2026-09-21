@@ -56,7 +56,7 @@ int main(){
         world.Add(std::make_shared<Sphere>(vec3(-3.9, -1.0, 1.5), 2, matMetal02)); // Back right 
     */
 
-        world.Add(std::make_shared<Sphere>(vec3(0.0, 7, -7.0), 5, diffLight)); // Sun
+        world.Add(std::make_shared<Sphere>(vec3(0.0, 3, -7.0), 5, diffLight)); // Sun
         world.Add(std::make_shared<Sphere>(vec3(0.0, -100.0, 0.0), 100, matLamber01)); // Floor
         
         world.Add(std::make_shared<Sphere>(vec3( 402.5, 0.0, 0.0), 400, matLamber02)); // Floor
@@ -73,7 +73,7 @@ int main(){
 
         camera.aspectRatio = 16.0 / 9.0;
         camera.imageWidth = 400;
-        camera.samplesPerPixel = 10;
+        camera.samplesPerPixel = 100;
         camera.maxDepth = 50;
 
         camera.vfov = 65;
@@ -82,8 +82,8 @@ int main(){
         float y = -0.2;
         float z = 1.0;
 
-        x = 2;
-        y = 2.5;
+        x = 0;
+        y = 1.5;
         z = 3.0;
 
         float angle = 0;
