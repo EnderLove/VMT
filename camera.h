@@ -23,6 +23,9 @@ public:
     vec3 lookAt   = vec3(0.0, 0.0, -1.0);
     vec3 vUp      = vec3(0.0, 1.0, 0.0);
 
+    double defocusAngle = 0;
+    double focusDistance = 10;
+
 public:
     void Render(const Hittable& world) {
         Initialize();
@@ -58,10 +61,11 @@ private:
         center = lookFrom;
 
         // Viewport dimensions 
-        auto focalLenght = (lookFrom - lookAt).Length();
+        //auto focalLenght = (lookFrom - lookAt).Length();
         auto theta = DegreesToRadians(vfov);
         auto h = std::tan(theta / 2);
-        auto viewportHeight = 2.0 * h * focalLenght;
+        //auto viewportHeight = 2.0 * h * focalLenght;
+        auto viewportHeight = 2.0 * h * focusDistance;
         auto viewportWidth = viewportHeight * (double(imageWidth) / imageHeight);
 
         w = unitVec(lookFrom - lookAt);
@@ -75,16 +79,21 @@ private:
         pxDelta_u = viewport_u / imageWidth;
         pxDelta_v = viewport_v / imageHeight;
 
-        auto viewportUpperLeft = center - (focalLenght * w) - viewport_u / 2 - viewport_v / 2;
+        //auto viewportUpperLeft = center - (focalLenght * w) - viewport_u / 2 - viewport_v / 2;
+        auto viewportUpperLeft = center - (focusDistance * w) - viewport_u / 2 - viewport_v / 2;
 
         initialVpPixel = viewportUpperLeft + 0.5 * (pxDelta_u + pxDelta_v);
+
+        auto defocusRadius = focusDistance * std::tan(DegreesToRadians(defocusAngle / 2));
+        defocusDisk_u = u * defocusRadius;
+        defocusDisk_v = v * defocusRadius;
     }
 
     ray GetRay(int i, int j) const {
         auto offset = SampleSquare();
         auto pixelSample = initialVpPixel + ((i + offset.X()) * pxDelta_u) + ((j + offset.Y()) * pxDelta_v);
 
-        auto rayOrigin = center;
+        auto rayOrigin = (defocusAngle <= 0) ? center : DefocusDiskSample();
         auto rayDirection = pixelSample - rayOrigin;
 
         return ray(rayOrigin, rayDirection);
@@ -92,6 +101,11 @@ private:
 
     vec3 SampleSquare() const {
         return vec3(RandomDouble() - 0.5, RandomDouble() - 0.5, 0.0);
+    }
+
+    vec3 DefocusDiskSample() const {
+        vec3 p = RandomInUnitDisk();
+        return center + (p[0] * defocusDisk_u) + (p[1] * defocusDisk_v);
     }
 
     vec3 RayColor(const ray& r, int depth, const Hittable& world) const {
@@ -112,7 +126,7 @@ private:
             //return vec3(0.0, 0.0, 0.0);
         }
 
-        return vec3(0.01, 0.01, 0.015) * 0.4;
+        //return vec3(0.01, 0.01, 0.015) * 0.4;
 
         vec3 unitDirection = unitVec(r.direction());
         auto a = 0.5 * (unitDirection.Y() + 1.0);
@@ -130,6 +144,9 @@ private:
     vec3 pxDelta_v;
 
     vec3 u, v, w; // frame basis vectors
+                
+    vec3 defocusDisk_u;
+    vec3 defocusDisk_v;
 };
 
 #endif // CAMERA_H!

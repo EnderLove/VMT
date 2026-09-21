@@ -56,17 +56,18 @@ int main(){
         world.Add(std::make_shared<Sphere>(vec3(-3.9, -1.0, 1.5), 2, matMetal02)); // Back right 
     */
 
-        world.Add(std::make_shared<Sphere>(vec3(0.0, 3, -7.0), 5, diffLight)); // Sun
+        //world.Add(std::make_shared<Sphere>(vec3(0.0, 3, -7.0), 5, diffLight)); // Sun
         world.Add(std::make_shared<Sphere>(vec3(0.0, -100.0, 0.0), 100, matLamber01)); // Floor
         
-        world.Add(std::make_shared<Sphere>(vec3( 402.5, 0.0, 0.0), 400, matLamber02)); // Floor
-        world.Add(std::make_shared<Sphere>(vec3(-402.5, 0.0, 0.0), 400, matLamber02)); // Floor
+        //world.Add(std::make_shared<Sphere>(vec3( 402.5, 0.0, 0.0), 400, matLamber02)); // Floor
+        //world.Add(std::make_shared<Sphere>(vec3(-402.5, 0.0, 0.0), 400, matLamber02)); // Floor
                                                                                             
         world.Add(std::make_shared<Sphere>(vec3(1.5, 1.0, 0.0), 1, matAirPink)); // sphere
         world.Add(std::make_shared<Sphere>(vec3(1.5, 1.0, 0.0), 0.90, air)); // sphere
 
-        world.Add(std::make_shared<Sphere>(vec3(0.0, 0.3, 0.5), 0.3, matAirRed)); // sphere
-        world.Add(std::make_shared<Sphere>(vec3(0.0, 0.3, 0.5), 0.29, air)); // sphere
+        world.Add(std::make_shared<Sphere>(vec3(0.0, 0.3, 1.4), 0.3, matAirRed)); // sphere
+        world.Add(std::make_shared<Sphere>(vec3(0.0, 0.3, 1.4), 0.29, air)); // sphere
+        
 
 
         Camera camera;
@@ -83,7 +84,7 @@ int main(){
         float z = 1.0;
 
         x = 0;
-        y = 1.5;
+        y = 0.5;
         z = 3.0;
 
         float angle = 0;
@@ -93,8 +94,11 @@ int main(){
         float zr = x * -sin(angle) + z * cos(angle);
 
         camera.lookFrom = vec3(x, y, z);
-        camera.lookAt = vec3(2, 0.0, 0.0);
+        camera.lookAt = vec3(0, 0.0, 0.0);
         camera.vUp = vec3(0, 1, 0);
+
+        camera.defocusAngle = 10.0;
+        camera.focusDistance = 1.4;
 
         /////////////////////////////////////////////////
         camera.Render(world);
