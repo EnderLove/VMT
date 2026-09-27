@@ -9,14 +9,14 @@
 
 class HittableList : public Hittable {
 public:
-    std::vector<std::shared_ptr<Hittable>> objects; // Hittable*
+    std::vector<Hittable*> objects; // Hittable*
 
     HittableList() {}
-    HittableList(std::shared_ptr<Hittable> object) { Add(object); }
+    HittableList(Hittable* object) { Add(object); }
 
     void Clear() { objects.clear(); }
 
-    void Add(std::shared_ptr<Hittable> object) { // Hittable* object
+    void Add(Hittable* object) { // Hittable* object
         objects.push_back(object);
     }
 

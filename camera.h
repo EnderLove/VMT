@@ -1,6 +1,7 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
+#include "scene.h"
 #include "hittable.h"
 #include "color.h"
 #include "rtgeneral.h"
@@ -27,7 +28,7 @@ public:
     double focusDistance = 10;
 
 public:
-    void Render(const Hittable& world) {
+    void Render(const Scene* scene) {
         Initialize();
         //std::string filename = "out" + std::to_string(fileIndex) + ".ppm";
         //std::ofstream ppmFile(filename, std::ios::out);
@@ -42,7 +43,7 @@ public:
 
                 for (int sample = 0; sample < samplesPerPixel; sample++){
                     ray r = GetRay(i, j);
-                    pixelColor += RayColor(r, maxDepth, world);
+                    pixelColor += RayColor(r, maxDepth, scene->world());
                 } 
                 writeColor(ppmFile, pixelSamplesScale * pixelColor);
             }
@@ -108,12 +109,12 @@ private:
         return center + (p[0] * defocusDisk_u) + (p[1] * defocusDisk_v);
     }
 
-    vec3 RayColor(const ray& r, int depth, const Hittable& world) const {
+    vec3 RayColor(const ray& r, int depth, const Hittable* world) const {
         if (depth <= 0) return vec3(0.0, 0.0, 0.0);
 
         HitRecord record;
 
-        if (world.Hit(r, Interval(0.001, infinity), record)){
+        if (world->Hit(r, Interval(0.001, infinity), record)){
             ray scattered;
             color attenuation;
             color emmited;
