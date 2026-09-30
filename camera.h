@@ -127,7 +127,7 @@ private:
             //return vec3(0.0, 0.0, 0.0);
         }
 
-        //return vec3(0.01, 0.01, 0.015) * 0.4;
+        return vec3(0.01, 0.01, 0.015) * 0.4;
 
         vec3 unitDirection = unitVec(r.direction());
         auto a = 0.5 * (unitDirection.Y() + 1.0);

@@ -58,7 +58,57 @@ public:
         world_->Add(new Sphere(point3(-4, 1, 0), 1.0, material2));
         world_->Add(new Sphere(point3(4, 1, 0), 1.0, material3));
     }
+};
 
+class TestScene : public Scene {
+public:
+    TestScene() {
+        Material* ground_material = new Lambertian(color(0.9, 0.9, 0.9));
+        Material* material1       = new Dielectric(vec3(1.0, 1.0, 1.0), 1.5);
+        Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
+        Material* material3       = new Metal(color(0.7, 0.6, 0.5), 0.0);
+
+        Material* light = new  DiffuseLight();
+
+        Material* materialBlue   = new Lambertian(color(0.0, 0.0, 1.0));
+        Material* materialRed    = new Lambertian(color(1.0, 1.0, 0.0));
+        Material* materialGreen  = new Lambertian(color(0.0, 1.0, 0.0));
+        Material* materialViolet = new Lambertian(color(1.0, 0.0, 1.0));
+        Material* materialYellow = new Lambertian(color(1.0, 1.0, 0.0));
+        
+        world_->Add(new Sphere(point3(0,-1000,0), 1000, ground_material));
+        world_->Add(new Sphere(point3(0,20,-10), 10, light));
+
+        world_->Add(new Sphere(point3(4, 1, 0), 1.0, material1));
+        world_->Add(new Sphere(point3(0, 1, 0), 1.0, materialBlue));
+        world_->Add(new Sphere(point3(-4, 1, 0), 1.0, materialGreen));
+        world_->Add(new Sphere(point3(-8, 1, 0), 1.0, materialYellow));
+        world_->Add(new Sphere(point3(8, 1, 0), 1.0, materialYellow));
+        world_->Add(new Sphere(point3(-12, 1, 0), 1.0, materialViolet));
+        world_->Add(new Sphere(point3(-16, 1, 0), 1.0, materialRed));
+        //world_->Add(new Sphere(point3(4, 1, 0), 1.0, material3));
+
+
+    }
+};
+
+class BallScene: public Scene {
+public:
+    BallScene() {
+        Material* ground_material = new Lambertian(color(0.9, 0.9, 0.9));
+        Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
+
+        Material* light = new  DiffuseLight(vec3(0.9, 0.9, 0.5));
+
+        Material* materialBlue   = new Lambertian(color(0.3, 0.3, 0.9));
+        
+        world_->Add(new Sphere(point3(0,-1000,0), 1000, ground_material));
+        world_->Add(new Sphere(point3(0,20,-10), 10, light));
+
+        world_->Add(new Sphere(point3(-4, 1, 0), 1.0, materialBlue));
+        //world_->Add(new Sphere(point3(0, 1, 0), 1.0, materialBlue));
+        world_->Add(new Sphere(point3(4, 1, 0), 1.0, materialBlue));
+    }
 };
 
 #endif // SCENE_H!

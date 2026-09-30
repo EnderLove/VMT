@@ -91,16 +91,17 @@ private:
 
 class DiffuseLight : public Material {
 public:
-    DiffuseLight() {}
+    DiffuseLight(vec3 albedo = vec3(0.0, 0.0, 0.0)) : albedo(albedo) {}
 
     virtual bool Scatter(const ray& rayIn, const HitRecord& record, vec3& attenuation, ray& scattered) const override { return false; }
 
     virtual vec3 Emmited() const override {
-        vec3 albedo = vec3(1.0, 1.0, 1.0) * 1.0;
+        //vec3 albedo = vec3(1.0, 1.0, 1.0) * 1.0;
         return albedo;
     }
 
 private:
+    vec3 albedo;
     // TODO ADD TEXTURE
 };
 
