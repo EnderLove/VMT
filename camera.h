@@ -1,6 +1,7 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
+#include "scene.h"
 #include "hittable.h"
 #include "color.h"
 #include "rtgeneral.h"
@@ -23,8 +24,11 @@ public:
     vec3 lookAt   = vec3(0.0, 0.0, -1.0);
     vec3 vUp      = vec3(0.0, 1.0, 0.0);
 
+    double defocusAngle = 0;
+    double focusDistance = 10;
+
 public:
-    void Render(const Hittable& world) {
+    void Render(const Scene* scene) {
         Initialize();
         //std::string filename = "out" + std::to_string(fileIndex) + ".ppm";
         //std::ofstream ppmFile(filename, std::ios::out);
@@ -39,7 +43,7 @@ public:
 
                 for (int sample = 0; sample < samplesPerPixel; sample++){
                     ray r = GetRay(i, j);
-                    pixelColor += RayColor(r, maxDepth, world);
+                    pixelColor += RayColor(r, maxDepth, scene->world());
                 } 
                 writeColor(ppmFile, pixelSamplesScale * pixelColor);
             }
@@ -58,10 +62,11 @@ private:
         center = lookFrom;
 
         // Viewport dimensions 
-        auto focalLenght = (lookFrom - lookAt).Length();
+        //auto focalLenght = (lookFrom - lookAt).Length();
         auto theta = DegreesToRadians(vfov);
         auto h = std::tan(theta / 2);
-        auto viewportHeight = 2.0 * h * focalLenght;
+        //auto viewportHeight = 2.0 * h * focalLenght;
+        auto viewportHeight = 2.0 * h * focusDistance;
         auto viewportWidth = viewportHeight * (double(imageWidth) / imageHeight);
 
         w = unitVec(lookFrom - lookAt);
@@ -75,16 +80,21 @@ private:
         pxDelta_u = viewport_u / imageWidth;
         pxDelta_v = viewport_v / imageHeight;
 
-        auto viewportUpperLeft = center - (focalLenght * w) - viewport_u / 2 - viewport_v / 2;
+        //auto viewportUpperLeft = center - (focalLenght * w) - viewport_u / 2 - viewport_v / 2;
+        auto viewportUpperLeft = center - (focusDistance * w) - viewport_u / 2 - viewport_v / 2;
 
         initialVpPixel = viewportUpperLeft + 0.5 * (pxDelta_u + pxDelta_v);
+
+        auto defocusRadius = focusDistance * std::tan(DegreesToRadians(defocusAngle / 2));
+        defocusDisk_u = u * defocusRadius;
+        defocusDisk_v = v * defocusRadius;
     }
 
     ray GetRay(int i, int j) const {
         auto offset = SampleSquare();
         auto pixelSample = initialVpPixel + ((i + offset.X()) * pxDelta_u) + ((j + offset.Y()) * pxDelta_v);
 
-        auto rayOrigin = center;
+        auto rayOrigin = (defocusAngle <= 0) ? center : DefocusDiskSample();
         auto rayDirection = pixelSample - rayOrigin;
 
         return ray(rayOrigin, rayDirection);
@@ -94,12 +104,17 @@ private:
         return vec3(RandomDouble() - 0.5, RandomDouble() - 0.5, 0.0);
     }
 
-    vec3 RayColor(const ray& r, int depth, const Hittable& world) const {
+    vec3 DefocusDiskSample() const {
+        vec3 p = RandomInUnitDisk();
+        return center + (p[0] * defocusDisk_u) + (p[1] * defocusDisk_v);
+    }
+
+    vec3 RayColor(const ray& r, int depth, const Hittable* world) const {
         if (depth <= 0) return vec3(0.0, 0.0, 0.0);
 
         HitRecord record;
 
-        if (world.Hit(r, Interval(0.001, infinity), record)){
+        if (world->Hit(r, Interval(0.001, infinity), record)){
             ray scattered;
             color attenuation;
             color emmited;
@@ -130,6 +145,9 @@ private:
     vec3 pxDelta_v;
 
     vec3 u, v, w; // frame basis vectors
+                
+    vec3 defocusDisk_u;
+    vec3 defocusDisk_v;
 };
 
 #endif // CAMERA_H!
