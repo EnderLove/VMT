@@ -21,8 +21,8 @@ int main(){
 
     Camera camera;
 
-    camera.aspectRatio = 16.0 / 9.0;
-    camera.imageWidth = 400;
+    camera.aspectRatio = 9.0 / 16.0;
+    camera.imageWidth = 1600;
     camera.samplesPerPixel = 100;
     camera.maxDepth = 50;
 
@@ -43,11 +43,11 @@ int main(){
     float zr = x * -sin(angle) + z * cos(angle);
 
     //camera.lookFrom = vec3(x, y, z);
-    camera.lookFrom = vec3(13, 2, 3);
-    camera.lookAt   = vec3(0, 0.0, 0.0);
+    camera.lookFrom = vec3(13, 3, 3) * 2;
+    camera.lookAt   = vec3(4, 0.0, 1.0);
     camera.vUp      = vec3(0, 1, 0);
 
-    camera.defocusAngle = 0.2;
+    camera.defocusAngle = 0.1;
     camera.focusDistance = 10.0;
 
     /////////////////////////////////////////////////
