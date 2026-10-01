@@ -92,6 +92,15 @@ public:
     }
 };
 
+/*
+    camera.lookFrom = vec3(13, 3, 3) * 2;
+    camera.lookAt   = vec3(4, 0.0, 1.0);
+    camera.vUp      = vec3(0, 1, 0);
+
+    camera.defocusAngle = 0.1;
+    camera.focusDistance = 10.0;
+*/
+
 class BallScene: public Scene {
 public:
     BallScene() {
