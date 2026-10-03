@@ -24,6 +24,8 @@ public:
         Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
         Material* material3       = new Metal(color(0.7, 0.6, 0.5), 0.0);
 
+        Material* light  = new DiffuseLight(vec3(1.0, 1.0, 1.0));
+
         world_->Add(new Sphere(vec3(0,-1000,0), 1000, ground_material));
 
         for (int a = -11; a < 11; a++) {
@@ -57,6 +59,8 @@ public:
         world_->Add(new Sphere(vec3(0, 1, 0), 1.0, material1));
         world_->Add(new Sphere(vec3(-4, 1, 0), 1.0, material2));
         world_->Add(new Sphere(vec3(4, 1, 0), 1.0, material3));
+        
+        world_->Add(new Sphere(vec3(0, 10, 0), 6.0, light));
     }
 };
 
@@ -101,9 +105,9 @@ public:
     camera.focusDistance = 10.0;
 */
 
-class BallScene: public Scene {
+class PoolScene: public Scene {
 public:
-    BallScene() {
+    PoolScene() {
         Material* ground_material = new Lambertian(color(0.0, 0.50, 0.37));
         Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
 
@@ -134,6 +138,56 @@ public:
         world_->Add(new Sphere(wCenter1 + shootDir * 0.9, wCenter1 - shootDir * 1.0, 1.0, materialWhite));
         //world_->Add(new Sphere(wCenter1, wCenter2, 1.0, materialWhite));
         world_->Add(new Sphere(vec3(6, 1, 1), yCenter1 + shootDir * 0.9, 1.0, materialYellow));
+    }
+};
+
+/*
+    camera.lookFrom = vec3(-10, 10, 4) * 2;
+    camera.lookAt   = vec3(6, 0.0, 4.0);
+    camera.vUp      = vec3(0, 1, 0);
+
+    camera.defocusAngle = 0.1;
+    camera.focusDistance = 10.0;
+*/
+
+class MotionScene: public Scene {
+public:
+    MotionScene() {
+        Material* ground_material = new Lambertian(color(0.0, 0.10, 0.07));
+        Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
+
+        Material* light = new  DiffuseLight(vec3(0.9, 0.9, 0.8));
+        world_->Add(new Sphere(vec3(10, 25,10), 15, light));
+
+        Material* materialWhite  = new Resin(color(1.0, 1.0, 1.0));
+        
+        world_->Add(new Sphere(vec3(0,-1000,0), 1000, ground_material));
+
+        vec3 wCenter1 = vec3(4, 1, 1.5);
+        vec3 wCenter2 = vec3(6, 1, 1);
+
+        vec3 shootDir  = unitVec(wCenter2 - wCenter1);
+
+        //world_->Add(new Sphere(vec3(4, 1, 1.5), wCenter1 + shootDir * 5.0, 1.0, materialWhite));
+        //world_->Add(new Sphere(vec3(4, 1, 4.5), wCenter1 + shootDir * 5.0, 1.0, materialWhite));
+        //world_->Add(new Sphere(vec3(4, 1, -2.5), wCenter1 + shootDir * 5.0, 1.0, materialWhite));
+    
+        //world_->Add(new Sphere(vec3(0, 1, 0), 1.0, materialWhite));
+        //world_->Add(new Sphere(vec3(4, 1, 0), 1.0, materialWhite));
+        //world_->Add(new Sphere(vec3(8, 1, 0), 1.0, materialWhite));
+        //world_->Add(new Sphere(vec3(12, 1, 0), 1.0, materialWhite));
+
+        //world_->Add(new Sphere(vec3(0, 1, 2), 1.0, materialWhite));
+        //world_->Add(new Sphere(vec3(4, 1, 4), 1.0, materialWhite));
+        //world_->Add(new Sphere(vec3(8, 1, 6), 1.0, materialWhite));
+        //world_->Add(new Sphere(vec3(12, 1, 8), 1.0, materialWhite));
+
+        world_->Add(new Sphere(vec3( 0, 1, 0), vec3( 0, 1, 2), 1.0, materialWhite));
+        world_->Add(new Sphere(vec3( 4, 1, 0), vec3( 4, 1, 4), 1.0, materialWhite));
+        world_->Add(new Sphere(vec3( 8, 1, 0), vec3( 8, 1, 6), 1.0, materialWhite));
+        world_->Add(new Sphere(vec3(12, 1, 0), vec3(12, 1, 8), 1.0, materialWhite));
+
+
     }
 };
 

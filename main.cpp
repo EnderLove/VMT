@@ -2,11 +2,7 @@
 #include <memory>
 
 #include "scene.h"
-#include "rtgeneral.h"
 #include "camera.h"
-#include "hittable_list.h"
-#include "sphere.h"
-#include "material.h"
 
 #define DEG_TO_RAD(x) x * 0.01745329252
 
@@ -21,9 +17,10 @@ int main(){
 
     Camera camera;
 
-    camera.aspectRatio = 9.0 / 16.0;
-    camera.imageWidth = 1600;
-    camera.samplesPerPixel = 100;
+    //camera.aspectRatio = 13.0 / 9.0;
+    camera.aspectRatio = 2.34;
+    camera.imageWidth = 1280;
+    camera.samplesPerPixele= 100;
     camera.maxDepth = 50;
 
     camera.vfov = 20;
@@ -43,15 +40,15 @@ int main(){
     float zr = x * -sin(angle) + z * cos(angle);
 
     //camera.lookFrom = vec3(x, y, z);
-    camera.lookFrom = vec3(13, 3, 3) * 2;
-    camera.lookAt   = vec3(4, 0.0, 1.0);
+    camera.lookFrom = vec3(13, 2, 3);
+    camera.lookAt   = vec3(0, 0.0, 0.0);
     camera.vUp      = vec3(0, 1, 0);
 
-    camera.defocusAngle = 0.1;
+    camera.defocusAngle = 0.6;
     camera.focusDistance = 10.0;
 
     /////////////////////////////////////////////////
-    camera.Render(new BallScene());
+    camera.Render(new RtiowScene());
 
     //printf("FRAME %2d DONE\n", i);
     printf("VEC3[%2f %2f %2f]", xr, yr, zr);

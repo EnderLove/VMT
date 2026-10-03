@@ -9,12 +9,18 @@
 class Sphere : public Hittable {
 public:
     Sphere(const vec3& staticCenter, double radius, Material* material) : 
-        center(staticCenter, vec3(0, 0, 0)), radius(std::fmax(0, radius)), material(material) {}
+        center(staticCenter, vec3(0, 0, 0)), radius(std::fmax(0, radius)), material(material), dynamic(false) {}
     Sphere(const vec3& center1, const vec3& center2, double radius, Material* material) : 
-        center(center1, center2 - center1), radius(std::fmax(0, radius)), material(material) {}
+        center(center1, unitVec(center2 - center1)), radius(std::fmax(0, radius)), material(material), dynamic(true) {}
 
     virtual bool Hit(const ray& ray, Interval rayT, HitRecord& record) const override {
-        vec3 currentCenter = center.pointAt(ray.time());
+        vec3 currentCenter; 
+
+        if (dynamic)
+            currentCenter = ((ray.time() / 1) * center.direction()) + center.origin();
+        else 
+            currentCenter = center.pointAt(ray.time());
+
         vec3 oc = currentCenter - ray.origin();
         auto a = ray.direction().LengthSquared();
         auto h = dot(ray.direction(), oc);
@@ -45,6 +51,7 @@ private:
     ray center;
     double radius;
     Material* material;
+    bool dynamic;
 };
 
 #endif // SPHERE_H!

@@ -96,7 +96,7 @@ private:
 
         auto rayOrigin = (defocusAngle <= 0) ? center : DefocusDiskSample();
         auto rayDirection = pixelSample - rayOrigin;
-        auto rayTime = RandomDouble();
+        auto rayTime = RandomDouble(0, 1.0);
 
         return ray(rayOrigin, rayDirection, rayTime);
     }
@@ -132,7 +132,7 @@ private:
 
         vec3 unitDirection = unitVec(r.direction());
         auto a = 0.5 * (unitDirection.Y() + 1.0);
-        return (1.0 - a) * vec3(1.0, 1.0, 1.0) + a * vec3(0.2, 0.1, 1.0);
+        return (1.0 - a) * vec3(0.014, 0.015, 0.031) + a * vec3(0.1, 0.036, 0.005);
         //return (1.0 - a) * vec3(0.8, 0.8, 1.0) + a * vec3(0.7, 0.2, 0.5);
         //return vec3(0.0, 0.0, 0.0); 
     }
