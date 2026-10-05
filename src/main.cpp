@@ -19,8 +19,8 @@ int main(){
 
     //camera.aspectRatio = 13.0 / 9.0;
     camera.aspectRatio = 2.34;
-    camera.imageWidth = 1280;
-    camera.samplesPerPixele= 100;
+    camera.imageWidth = 400;
+    camera.samplesPerPixel= 100;
     camera.maxDepth = 50;
 
     camera.vfov = 20;
@@ -48,7 +48,7 @@ int main(){
     camera.focusDistance = 10.0;
 
     /////////////////////////////////////////////////
-    camera.Render(new RtiowScene());
+    camera.Render(new MotionScene());
 
     //printf("FRAME %2d DONE\n", i);
     printf("VEC3[%2f %2f %2f]", xr, yr, zr);
