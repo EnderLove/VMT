@@ -1,9 +1,9 @@
-#include "../include/scene.h"
-#include "../include/hittable.h"
-#include "../include/color.h"
-#include "../include/rtgeneral.h"
-#include "../include/vec3.h"
-#include "../include/material.h"
+#include "scene.h"
+#include "hittable.h"
+#include "color.h"
+#include "rtgeneral.h"
+#include "vec3.h"
+#include "material.h"
 #include <string>
 
 #include "../include/camera.h"
