@@ -15,8 +15,8 @@ int main(){
 
     camera.vfov = 20;
 
-    camera.lookFrom = vec3(13, 2, 3);
-    camera.lookAt   = vec3(0, 0.0, 0.0);
+    camera.lookFrom = vec3(13, 3, 3) * 2;
+    camera.lookAt   = vec3(4, 0.0, 1.0);
     camera.vUp      = vec3(0, 1, 0);
 
     camera.defocusAngle  = 0.6;
@@ -24,7 +24,7 @@ int main(){
 
     /////////////////////////////////////////////////
 
-    camera.Render(new MotionScene());
+    camera.Render(new PoolScene());
 
     //RtiowScene::World().Clear();
     
