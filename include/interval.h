@@ -10,6 +10,11 @@ public:
     Interval() : min(+infinity), max(-infinity) {}
     Interval(double min, double max) : min(min), max(max) {}
 
+    Interval(const Interval &a, const Interval &b) {
+        min = a.min <= b.min ? a.min : b.min;
+        max = a.max >= b.max ? a.max : b.max;
+    }
+
     double Size() { return max - min; }
 
     bool Contains (double x) { return x >= min && x <= max; }
