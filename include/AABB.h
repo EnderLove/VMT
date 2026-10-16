@@ -18,6 +18,12 @@ public:
         z = (a[2] <= b[2]) ? Interval(a[2], b[2]) : Interval(b[2], a[2]);
     }
 
+    aabb(const aabb &box0, const aabb &box1) {
+        x = Interval(box0.x, box1.x);
+        y = Interval(box0.y, box1.y);
+        z = Interval(box0.z, box1.z);
+    }
+
     const Interval& AxisInterval(int n) const {
         if (n == 1) return y;
         if (n == 2) return z;

@@ -23,7 +23,7 @@ public:
         }
 
     virtual bool Hit(const ray& ray, Interval rayT, HitRecord& record) const override {
-n        vec3 currentCenter; 
+        vec3 currentCenter; 
 
         if (dynamic)
             currentCenter = ((ray.time() / 1) * center.direction()) + center.origin();
