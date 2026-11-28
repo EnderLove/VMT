@@ -3,7 +3,7 @@
 #include "clock.h"
 
 int main(){
-    uint64_t start = Counter();
+    //uint64_t start = Counter();
 
     Camera camera;
 
@@ -28,6 +28,6 @@ int main(){
 
     //RtiowScene::World().Clear();
     
-    uint64_t end  = Counter();
-    printf("\nTIME: %f\n", (end - start) / 1e9);
+    //uint64_t end  = Counter();
+    //printf("\nTIME: %f\n", (end - start) / 1e9);
 }
