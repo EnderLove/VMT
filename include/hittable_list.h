@@ -18,6 +18,7 @@ public:
 
     void Add(Hittable* object) { // Hittable* object
         objects.push_back(object);
+        bbox = aabb(bbox, object->BoundingBox());
     }
 
     virtual bool Hit(const ray& ray, Interval rayT, HitRecord& record) const override {
@@ -34,6 +35,11 @@ public:
         }
         return hitAnything;
     }
+
+    virtual aabb BoundingBox() const override { return bbox; }
+
+private:
+    aabb bbox;
 };
 
 #endif // HITTABLE_LIST_H
