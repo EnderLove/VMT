@@ -4,12 +4,36 @@
 #include "AABB.h"
 #include "hittable.h"
 #include "hittable_list.h"
+#include <algorithm>
 
 class BVHNode : public Hittable {
 public:
     BVHNode(HittableList list) : BVHNode(list.objects, 0, list.objects.size()) {}
     
-    BVHNode(std::vector<std::shared_ptr<Hittable>> &objects, size_t start, size_t end) {}
+    BVHNode(std::vector<std::shared_ptr<Hittable>> &objects, size_t start, size_t end) {
+        int axis = RandomInt(0, 2);
+
+        auto comparator = (axis == 0) ? boxXCompare : (axis == 1) ? boxYCompare : boxZCompare;
+
+        size_t objectSpan = end - start;
+
+        if (objectSpan == 1) {
+            left = right = objects[start];
+        }
+        else if (objectSpan == 2) {
+            left  = objects[start];
+            right = objects[start + 1];
+        }
+        else {
+            std::sort(std::begin(objects) + start, std::begin(objects) + end, comparator);
+
+            auto mid = start + objectSpan / 2;
+            left  = std::make_shared<BVHNode>(objects, start, mid);
+            right = std::make_shared<BVHNode>(objects, mid  , end);
+        }
+
+        bbox = aabb(left->BoundingBox(), right->BoundingBox());
+    }
 
     virtual bool Hit(const ray& ray, Interval rayT, HitRecord& record) const override {
         if (!bbox.hit(ray, rayT)) return false;
@@ -27,6 +51,5 @@ private:
     std::shared_ptr<Hittable> right;
     aabb bbox;
 };
-
 
 #endif // BVH_H!
