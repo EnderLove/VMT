@@ -31,7 +31,14 @@ project "VMT"
     filter "configurations:Debug"
         defines { "DEBUG" }
         symbols "On"
-
     filter "configurations:Release"
         defines { "NDEBUG" }
         optimize "On"
+
+    filter "system:windows"
+        systemversion "latest"
+        defines { "PLATFORM_WINDOWS", "_CRT_SECURE_NO_WARNINGS" }
+
+    filter "system:linux"
+        defines { "PLATFORM_LINUX" }
+

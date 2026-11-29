@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <time.h>
 
+#include <chrono>
 
 #ifdef PLATFORM_LINUX
 static uint64_t Counter() {
@@ -16,7 +17,9 @@ static uint64_t Counter() {
 
 #ifdef PLATFORM_WINDOWS
 static uint64_t Counter() {
-    return 0;
+    std::chrono::steady_clock::time_point timePoint = std::chrono::steady_clock::now();
+    std::chrono::nanoseconds actualTime = std::chrono::duration_cast<std::chrono::nanoseconds>(timePoint.time_since_epoch());
+    return (uint64_t)actualTime.count();
 }
 #endif
 

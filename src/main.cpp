@@ -3,13 +3,13 @@
 #include "clock.h"
 
 int main(){
-    //uint64_t start = Counter();
+    uint64_t start = Counter();
 
     Camera camera;
 
     //camera.aspectRatio = 13.0 / 9.0;
     camera.aspectRatio     = 2.34;
-    camera.imageWidth      = 400;
+    camera.imageWidth      = 1080;
     camera.samplesPerPixel = 100;
     camera.maxDepth        = 50;
 
@@ -28,6 +28,6 @@ int main(){
 
     //RtiowScene::World().Clear();
     
-    //uint64_t end  = Counter();
-    //printf("\nTIME: %f\n", (end - start) / 1e9);
+    uint64_t end  = Counter();
+    printf("\nTIME: %f\n", (end - start) / 1e9);
 }
