@@ -15,7 +15,7 @@ public:
         }
 
     Sphere(const vec3& center1, const vec3& center2, double radius, Material* material) : 
-        center(center1, unitVec(center2 - center1)), radius(std::fmax(0, radius)), material(material), dynamic(true) {
+        center(center1, center2 - center1), radius(std::fmax(0, radius)), material(material), dynamic(true) {
             vec3 rvec = vec3(radius, radius, radius);
             aabb box1(center.pointAt(0) - rvec, center.pointAt(0) + rvec);
             aabb box2(center.pointAt(1) - rvec, center.pointAt(1) + rvec);
