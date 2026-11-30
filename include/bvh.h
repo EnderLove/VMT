@@ -13,7 +13,9 @@ public:
     BVHNode(std::vector<std::shared_ptr<Hittable>> &objects, size_t start, size_t end) {
         int axis = RandomInt(0, 2);
 
-        auto comparator = (axis == 0) ? boxXCompare : (axis == 1) ? boxYCompare : boxZCompare;
+        //auto comparator = (axis == 0) ? BoxXCompare : (axis == 1) ? BoxYCompare : BoxZCompare;
+
+        bool (*comparator)(std::shared_ptr<Hittable>, std::shared_ptr<Hittable>) = (axis == 0) ? BoxXCompare : (axis == 1) ? BoxYCompare : BoxZCompare;
 
         size_t objectSpan = end - start;
 
@@ -50,6 +52,23 @@ private:
     std::shared_ptr<Hittable> left;
     std::shared_ptr<Hittable> right;
     aabb bbox;
+
+    static bool BoxCompare(const std::shared_ptr<Hittable> a, const std::shared_ptr<Hittable> b, int axisIndex) {
+        auto aAxisInterval = a->BoundingBox().AxisInterval(axisIndex);
+        auto bAxisInterval = b->BoundingBox().AxisInterval(axisIndex);
+        return aAxisInterval.min < bAxisInterval.min;
+    }
+
+    static bool BoxXCompare(const std::shared_ptr<Hittable> a, const std::shared_ptr<Hittable> b) {
+        return BoxCompare(a, b, 0);
+    }
+    static bool BoxYCompare(const std::shared_ptr<Hittable> a, const std::shared_ptr<Hittable> b) {
+        return BoxCompare(a, b, 1);
+    }
+    static bool BoxZCompare(const std::shared_ptr<Hittable> a, const std::shared_ptr<Hittable> b) {
+        return BoxCompare(a, b, 2);
+    }
+
 };
 
 #endif // BVH_H!

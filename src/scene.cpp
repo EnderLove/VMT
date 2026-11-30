@@ -1,4 +1,5 @@
 #include "scene.h"
+#include "bvh.h"
 
 RtiowScene::RtiowScene() {
     Material* ground_material = new Lambertian(color(0.5, 0.5, 0.5));
