@@ -1,5 +1,6 @@
 #include "scene.h"
 #include "bvh.h"
+#include "clock.h"
 
 RtiowScene::RtiowScene() {
     Material* ground_material = new Lambertian(color(0.5, 0.5, 0.5));
@@ -44,6 +45,12 @@ RtiowScene::RtiowScene() {
     world_->Add(std::make_shared<Sphere>(vec3(4, 1, 0), 1.0, material3));
     
     world_->Add(std::make_shared<Sphere>(vec3(0, 10, 0), 6.0, light));
+    
+    printf("WITHOUT BVH:\n");
+    uint64_t start = Counter();
+    //*world_ = HittableList(std::make_shared<BVHNode>(*world_));
+    uint64_t end = Counter();
+    printf("\nBVH BUILD TIME: %f\n", (end - start) / 1e9);
 }
 
 TestScene::TestScene() {
@@ -96,7 +103,7 @@ PoolScene::PoolScene() {
     Material* materialBlue   = new Resin(color(0.0, 0.0, 0.9));
     
     world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, ground_material));
-    world_->Add(std::make_shared<Sphere>(vec3(0,20,-10), 10, light));
+    world_->Add(std::make_shared<Sphere>(vec3(0,20,-10), 14, light));
 
     world_->Add(std::make_shared<Sphere>(vec3(2, 1, -1), 1.0, materialBlack));
     world_->Add(std::make_shared<Sphere>(vec3(-7, 1, -3), 1.0, materialRed));
@@ -109,12 +116,16 @@ PoolScene::PoolScene() {
     vec3 shootDir  = unitVec(yCenter1 - wCenter1);
     vec3 bounceDir = unitVec(wCenter2 - wCenter1);
 
-    world_->Add(std::make_shared<Sphere>(vec3(4, 1, 1.5), wCenter1 - shootDir * 5.0, 1.0, materialWhite));
+    world_->Add(std::make_shared<Sphere>(vec3(4, 1, 1.5), wCenter1 - shootDir * 7.0, 1.0, materialWhite));
     world_->Add(std::make_shared<Sphere>(wCenter1 + shootDir * 0.9, wCenter1 - shootDir * 1.0, 1.0, materialWhite));
     //world_->Add(std::make_shared<Sphere>(wCenter1, wCenter2, 1.0, materialWhite));
     world_->Add(std::make_shared<Sphere>(vec3(6, 1, 1), yCenter1 + shootDir * 0.9, 1.0, materialYellow));
 
-    world_ = HittableList(std::make_shared<BVHNode>(world_));
+    printf("WITHOUT BVH:\n");
+    uint64_t start = Counter();
+    //*world_ = HittableList(std::make_shared<BVHNode>(*world_));
+    uint64_t end = Counter();
+    printf("\nBVH BUILD TIME: %f\n", (end - start) / 1e9);
 }
 
 /*

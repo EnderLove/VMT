@@ -8,8 +8,9 @@ int main(){
     Camera camera;
 
     //camera.aspectRatio = 13.0 / 9.0;
-    camera.aspectRatio     = 2.34;
-    camera.imageWidth      = 1080;
+    //camera.aspectRatio     = 2.34;
+    camera.aspectRatio = 1.777;
+    camera.imageWidth      = 1280;
     camera.samplesPerPixel = 100;
     camera.maxDepth        = 50;
 
@@ -20,14 +21,14 @@ int main(){
     camera.vUp      = vec3(0, 1, 0);
 
     camera.defocusAngle  = 0.6;
-    camera.focusDistance = 10.0;
+    camera.focusDistance = 20.0;
 
     /////////////////////////////////////////////////
 
-    camera.Render(new PoolScene());
+    camera.Render(new RtiowScene());
 
     //RtiowScene::World().Clear();
     
     uint64_t end  = Counter();
-    printf("\nTIME: %f\n", (end - start) / 1e9);
+    printf("\nRENDER TIME: %f\n", (end - start) / 1e9);
 }
