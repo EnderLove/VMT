@@ -3,6 +3,7 @@
 
 #include "ray.h"
 #include "interval.h"
+#include "AABB.h"
 
 class Material;
 
@@ -25,6 +26,7 @@ public:
     virtual ~Hittable() = default;
     //virtual bool Hit(const ray& ray, double rayTMin, double rayTMax, HitRecord& record) const = 0;
     virtual bool Hit(const ray& ray, Interval rayT, HitRecord& record) const = 0;
+    virtual aabb BoundingBox() const = 0;
 };
 
 #endif // HITTABLE_H!

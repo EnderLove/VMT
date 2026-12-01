@@ -1,2 +1,56 @@
-*.ppm
+# ==========================================
+# Build Outputs & Generated Binaries
+# ==========================================
+build/
+bin/
+bin-int/
+*.o
+*.obj
+*.so
+*.dylib
+*.a
 
+# ==========================================
+# Output Images & Render Results
+# ==========================================
+*.ppm
+*.jpg
+*.jpeg
+*.exr
+*.hdr
+
+# ==========================================
+# LSP & Tooling Generated Files
+# ==========================================
+compile_commands.json
+.clangd/
+.cache/
+
+# ==========================================
+# IDE & Text Editor Files
+# ==========================================
+# Neovim / Vim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# VS Code
+.vscode/
+
+# Visual Studio
+*.sln
+*.vcxproj
+*.vcxproj.user
+*.vcxproj.filters
+.vs/
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace
+
+# ==========================================
+# OS & System Files
+# ==========================================
+.DS_Store
+Thumbs.db
