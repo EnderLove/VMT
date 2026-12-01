@@ -28,7 +28,7 @@ void Camera::Render(const Scene* scene) {
             writeColor(ppmFile, pixelSamplesScale * pixelColor);
         }
     }
-    std::clog << "\rDone.                              \n";
+    std::clog << "\rRENDER DONE.                              \n";
 }
 
 
