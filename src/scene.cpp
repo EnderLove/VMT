@@ -48,7 +48,7 @@ RtiowScene::RtiowScene() {
     
     printf("WITHOUT BVH:\n");
     uint64_t start = Counter();
-    //*world_ = HittableList(std::make_shared<BVHNode>(*world_));
+    *world_ = HittableList(std::make_shared<BVHNode>(*world_));
     uint64_t end = Counter();
     printf("\nBVH BUILD TIME: %f\n", (end - start) / 1e9);
 }

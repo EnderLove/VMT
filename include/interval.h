@@ -15,7 +15,7 @@ public:
         max = a.max >= b.max ? a.max : b.max;
     }
 
-    double Size() { return max - min; }
+    double Size() const { return max - min; }
 
     bool Contains (double x) { return x >= min && x <= max; }
     bool Surrounds(double x) { return x >  min && x <  max; }

@@ -67,7 +67,7 @@ public:
     static const aabb empty, universe;
 };
 
-const aabb aabb::empty = aabb(Interval::empty, Interval::empty, Interval::empty);
-const aabb aabb::universe = aabb(Interval::universe, Interval::universe, Interval::universe);
+inline const aabb aabb::empty    = aabb(Interval::empty   , Interval::empty   , Interval::empty   );
+inline const aabb aabb::universe = aabb(Interval::universe, Interval::universe, Interval::universe);
 
 #endif // AABB_H!

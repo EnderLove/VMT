@@ -8,16 +8,19 @@
 
 class BVHNode : public Hittable {
 public:
-    BVHNode(HittableList list) : BVHNode(list.objects, 0, list.objects.size()) {}
+    BVHNode(HittableList list) : BVHNode(list.objects, 0, list.objects.size()) {}  // Takes the list, start = 0, end = objects.size()
     
     BVHNode(std::vector<std::shared_ptr<Hittable>> &objects, size_t start, size_t end) {
-        int axis = RandomInt(0, 2);
+        bbox = aabb::empty;
 
-        //auto comparator = (axis == 0) ? BoxXCompare : (axis == 1) ? BoxYCompare : BoxZCompare;
+        for (size_t objectIndex = start; objectIndex < end; objectIndex++)
+            bbox = aabb(bbox, objects[objectIndex]->BoundingBox());
 
+        int axis = bbox.LongestAxis();
+   
         bool (*comparator)(std::shared_ptr<Hittable>, std::shared_ptr<Hittable>) = (axis == 0) ? BoxXCompare : (axis == 1) ? BoxYCompare : BoxZCompare;
 
-        size_t objectSpan = end - start;
+        size_t objectSpan = end - start; // 10 ( 10 - 0 )
 
         if (objectSpan == 1) {
             left = right = objects[start];
