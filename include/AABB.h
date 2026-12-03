@@ -53,6 +53,21 @@ public:
         }
         return true;
     }
+
+    int LongestAxis() const {
+        if (x.Size() > y.Size()) {
+            return x.Size() > z.Size() ? 0 : 2;
+        }
+        else
+        {
+            return y.Size() > z.Size() ? 1 : 2;
+        }
+    }
+
+    static const aabb empty, universe;
 };
+
+const aabb aabb::empty = aabb(Interval::empty, Interval::empty, Interval::empty);
+const aabb aabb::universe = aabb(Interval::universe, Interval::universe, Interval::universe);
 
 #endif // AABB_H!
