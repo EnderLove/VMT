@@ -4,44 +4,78 @@
 
 #include <SDL3/SDL.h>
 
+#define SCR_WIDTH 1280
+#define SCR_HEIGHT 720
+
+static inline uint32_t rgba(uint8_t r, uint8_t g, uint8_t b, uint8_t a = 255) {
+    return (static_cast<uint32_t>(r) << 24) |
+        (static_cast<uint32_t>(g) << 16) |
+        (static_cast<uint32_t>(b) << 8) |
+        static_cast<uint32_t>(a);
+}
+
+static uint32_t shade_pixel(int x, int y, int width, int height) {
+    uint8_t r = static_cast<uint8_t>((255 * x) / (width - 1));
+    uint8_t g = static_cast<uint8_t>((255 * y) / (height - 1));
+    uint8_t b = 140;
+    return rgba(r, g, b);
+}
+
+
 int main(){
 
-    SDL_Window* window;                    // Declare a pointer
+    SDL_Window*   window   = nullptr;
+    SDL_Renderer* renderer = nullptr;
     bool done = false;
 
-    SDL_Init(SDL_INIT_VIDEO);              // Initialize SDL3
+    SDL_Init(SDL_INIT_VIDEO);              
 
-    // Create an application window with the following settings:
-    window = SDL_CreateWindow(
-        "VMT PREVIEW",                  // window title
-        640,                               // width, in pixels
-        480,                               // height, in pixels
-        SDL_WINDOW_OPENGL                  // flags - see below
-    );
-
-    // Check that the window was successfully created
-    if (window == NULL) {
-        // In the case that the window could not be made...
-        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window: %s\n", SDL_GetError());
+    if (!SDL_CreateWindowAndRenderer("VMT PREVIEW", SCR_WIDTH, SCR_HEIGHT, 0, &window, &renderer)) {
+        SDL_Quit();
         return 1;
     }
 
-    while (!done) {
-        SDL_Event event;
+    SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STREAMING, SCR_WIDTH, SCR_HEIGHT);
 
+    if (!texture) {
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+        return 1;
+    }
+
+    std::vector<uint32_t> framebuffer(SCR_WIDTH * SCR_HEIGHT, rgba(0, 0, 0));
+
+    for (int y = 0; y < SCR_HEIGHT; ++y) {
+        for (int x = 0; x < SCR_WIDTH; ++x) {
+            framebuffer[y * SCR_WIDTH + x] = shade_pixel(x, y, SCR_WIDTH, SCR_HEIGHT);
+        }
+    }
+
+    SDL_UpdateTexture(
+        texture,
+        nullptr,
+        framebuffer.data(),
+        SCR_WIDTH * static_cast<int>(sizeof(uint32_t))
+    );
+
+    bool running = true;
+    while (running) {
+        SDL_Event event;
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
-                done = true;
+                running = false;
             }
         }
 
-        // Do game logic, present a frame, etc.
+        SDL_RenderClear(renderer);
+        SDL_RenderTexture(renderer, texture, nullptr, nullptr);
+        SDL_RenderPresent(renderer);
     }
 
-    // Close and destroy the window
+    SDL_DestroyTexture(texture);
+    SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
-
-    // Clean up
     SDL_Quit();
 
 
