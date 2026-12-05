@@ -34,6 +34,28 @@ void Camera::Render(const Scene* scene, std::vector<uint32_t> &framebuffer) {
     std::clog << "\rRENDER DONE.                              \n";
 }
 
+void Camera::Render(const Scene* scene, std::vector<uint32_t>& framebuffer, int startRow, int endRow) {
+    Initialize();
+    if (startRow < 0) startRow = 0;
+    if (endRow > imageHeight) endRow = imageHeight;
+    if (startRow >= endRow) return;
+
+    for (int j = startRow; j < endRow; j++) {
+        std::clog << "\rScanlines remaining: " << (imageHeight - j) << ' ' << std::flush;
+        for (int i = 0; i < imageWidth; i++) {
+            vec3 pixelColor(0.0, 0.0, 0.0);
+
+            for (int sample = 0; sample < samplesPerPixel; sample++) {
+                ray r = GetRay(i, j);
+                pixelColor += RayColor(r, maxDepth, scene->world());
+            }
+            framebuffer[j * imageWidth + i] = writeColor(pixelSamplesScale * pixelColor);
+        }
+    }
+    std::clog << "\rRENDER DONE.                              \n";
+}
+
+int Camera::getImgHeight() const { return imageHeight; }
 
 void Camera::Initialize() {
     imageHeight = int(imageWidth / aspectRatio);

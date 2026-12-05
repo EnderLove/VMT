@@ -26,6 +26,9 @@ public:
 
 public:
     void Render(const Scene* scene, std::vector<uint32_t> &framebuffer);
+    void Render(const Scene* scene, std::vector<uint32_t>& framebuffer, int startRow, int endRow);
+
+    int getImgHeight() const;
 
 private:
     void Initialize();

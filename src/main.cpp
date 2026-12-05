@@ -1,3 +1,5 @@
+#include <thread>
+
 #include "scene.h"
 #include "camera.h"
 #include "clock.h"
@@ -8,20 +10,12 @@
 #define SCR_WIDTH 1280
 #define SCR_HEIGHT 720
 
-static inline uint32_t rgba(uint8_t r, uint8_t g, uint8_t b, uint8_t a = 255) {
-    return (static_cast<uint32_t>(r) << 24) |
-        (static_cast<uint32_t>(g) << 16) |
-        (static_cast<uint32_t>(b) << 8) |
-        static_cast<uint32_t>(a);
-}
-
 static uint32_t shade_pixel(int x, int y, int width, int height) {
     uint8_t r = static_cast<uint8_t>((255 * x) / (width - 1));
     uint8_t g = static_cast<uint8_t>((255 * y) / (height - 1));
     uint8_t b = 140;
     return rgba(r, g, b);
 }
-
 
 int main(){
 
@@ -44,18 +38,10 @@ int main(){
         SDL_Quit();
         return 1;
     }
+   
+    std::vector<uint32_t> framebuffer(SCR_WIDTH * int(SCR_WIDTH / SCR_ASPECTRATIO), rgba(0, 0, 0));
 
     ///////////////////////////////////////////////////////////////////////////////////
-
-    std::vector<uint32_t> framebuffer(SCR_WIDTH * SCR_HEIGHT, rgba(0, 0, 0));
-
-    for (int y = 0; y < SCR_HEIGHT; ++y) {
-        for (int x = 0; x < SCR_WIDTH; ++x) {
-            framebuffer[y * SCR_WIDTH + x] = shade_pixel(x, y, SCR_WIDTH, SCR_HEIGHT);
-        }
-    }
-
-    uint64_t start = Counter();
 
     Camera camera;
 
@@ -75,23 +61,35 @@ int main(){
     camera.defocusAngle = 0.6;
     camera.focusDistance = 20.0;
 
-    /////////////////////////////////////////////////
+    Scene* scene = new RtiowScene();
 
-    camera.Render(new RtiowScene(), framebuffer);
+    uint16_t numThreads = std::thread::hardware_concurrency();
+    if (numThreads == 0) numThreads = 4;
 
-    //RtiowScene::World().Clear();
+    std::atomic<int> completedWorkers = 0;
+    std::vector<std::thread> workers;
+    workers.reserve(numThreads);
 
-    uint64_t end = Counter();
-    printf("\nRENDER TIME: %f\n", (end - start) / 1e9);
+    uint64_t start = Counter();
 
-    ////////////////////////////////////////////////////////////////////////////////////
 
-    SDL_UpdateTexture(
-        texture,
-        nullptr,
-        framebuffer.data(),
-        SCR_WIDTH * static_cast<int>(sizeof(uint32_t))
-    );
+    int baseRows  = static_cast<int>(SCR_WIDTH / SCR_ASPECTRATIO) / static_cast<int>(numThreads);
+    int extraRows = static_cast<int>(SCR_WIDTH / SCR_ASPECTRATIO) % static_cast<int>(numThreads);
+    int currentRow = 0;
+    
+    printf("NumThreads: %d\nBaseRows: % d\nExtraRows %d\nImageH: %d\n", numThreads, baseRows, extraRows, camera.getImgHeight());
+
+    for (unsigned int t = 0; t < numThreads; t++) {
+        int rowForThreads = baseRows + (static_cast<int>(t) < extraRows ? 1 : 0);
+        int startRow = currentRow;
+        int endRow = startRow + rowForThreads;
+        currentRow = endRow;
+
+        workers.emplace_back([&, startRow, endRow]() {
+            camera.Render(scene, std::ref(framebuffer), startRow, endRow);
+            completedWorkers.fetch_add(1, std::memory_order_release);
+        });
+    }
 
     bool running = true;
     while (running) {
@@ -102,10 +100,28 @@ int main(){
             }
         }
 
+        SDL_UpdateTexture(
+            texture,
+            nullptr,
+            framebuffer.data(),
+            SCR_WIDTH * static_cast<int>(sizeof(uint32_t))
+        );
+
         SDL_RenderClear(renderer);
         SDL_RenderTexture(renderer, texture, nullptr, nullptr);
         SDL_RenderPresent(renderer);
     }
+
+    for (auto& worker : workers) {
+        if (worker.joinable()) worker.join();
+    }
+
+    //RtiowScene::World().Clear();
+
+    uint64_t end = Counter();
+    printf("\nRENDER TIME: %f\n", (end - start) / 1e9);
+
+    ////////////////////////////////////////////////////////////////////////////////////
 
     SDL_DestroyTexture(texture);
     SDL_DestroyRenderer(renderer);
