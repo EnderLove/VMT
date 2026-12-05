@@ -25,7 +25,8 @@ project "VMT"
 
     includedirs {
         "include",
-        "src"
+        "src",
+        "vendor/SDL3/include"
     }
 
     filter "configurations:Debug"
@@ -38,7 +39,17 @@ project "VMT"
     filter "system:windows"
         systemversion "latest"
         defines { "PLATFORM_WINDOWS", "_CRT_SECURE_NO_WARNINGS" }
+        libdirs { "vendor/SDL3/lib/windows" }
+        links { "SDL3" }
+        postbuildcommands {
+            '{COPYFILE} "../vendor/SDL3/lib/windows/SDL3.dll" "%{cfg.targetdir}/SDL3.dll"'
+        }
 
     filter "system:linux"
         defines { "PLATFORM_LINUX" }
-
+        libdirs { "vendor/SDL3/lib/linux" }
+        links { "SDL3" }
+        runpathdirs { "%{cfg.targetdir}" }
+        postbuildcommands {
+            'cp -f ../vendor/SDL3/lib/linux/libSDL3.so* "%{cfg.targetdir}/" 2>/dev/null || true'
+        }
