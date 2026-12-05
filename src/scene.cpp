@@ -59,7 +59,7 @@ TestScene::TestScene() {
     Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
     Material* material3       = new Metal(color(0.7, 0.6, 0.5), 0.0);
 
-    Material* light = new  DiffuseLight();
+    Material* light = new  DiffuseLight(vec3(1.0f, 1.0f, 1.0f));
 
     Material* materialBlue   = new Lambertian(color(0.0, 0.0, 1.0));
     Material* materialRed    = new Lambertian(color(1.0, 1.0, 0.0));
@@ -68,7 +68,7 @@ TestScene::TestScene() {
     Material* materialYellow = new Lambertian(color(1.0, 1.0, 0.0));
     
     world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, ground_material));
-    world_->Add(std::make_shared<Sphere>(vec3(0,20,-10), 10, light));
+    world_->Add(std::make_shared<Sphere>(vec3(0,20,-10), 15, light));
 
     world_->Add(std::make_shared<Sphere>(vec3(4, 1, 0), 1.0, material1));
     world_->Add(std::make_shared<Sphere>(vec3(0, 1, 0), 1.0, materialBlue));
@@ -78,6 +78,8 @@ TestScene::TestScene() {
     world_->Add(std::make_shared<Sphere>(vec3(-12, 1, 0), 1.0, materialViolet));
     world_->Add(std::make_shared<Sphere>(vec3(-16, 1, 0), 1.0, materialRed));
     //world_->Add(new Sphere(vec3(4, 1, 0), 1.0, material3));
+
+    *world_ = HittableList(std::make_shared<BVHNode>(*world_));
 }
 
 /*
@@ -171,5 +173,7 @@ MotionScene::MotionScene() {
     world_->Add(std::make_shared<Sphere>(vec3( 4, 1, 0), vec3( 4, 1, 4), 1.0, materialWhite));
     world_->Add(std::make_shared<Sphere>(vec3( 8, 1, 0), vec3( 8, 1, 6), 1.0, materialWhite));
     world_->Add(std::make_shared<Sphere>(vec3(12, 1, 0), vec3(12, 1, 8), 1.0, materialWhite));
+
+    *world_ = HittableList(std::make_shared<BVHNode>(*world_));
 
 }

@@ -11,7 +11,7 @@ int main(){
     //camera.aspectRatio     = 2.34;
     camera.aspectRatio = 1.777;
     camera.imageWidth      = 1280;
-    camera.samplesPerPixel = 100;
+    camera.samplesPerPixel = 500;
     camera.maxDepth        = 50;
 
     camera.vfov = 20;
