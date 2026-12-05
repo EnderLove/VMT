@@ -1,14 +1,17 @@
+#include <string>
+#include <stdint.h>
+
 #include "scene.h"
 #include "hittable.h"
 #include "color.h"
 #include "rtgeneral.h"
 #include "vec3.h"
 #include "material.h"
-#include <string>
+
 
 #include "../include/camera.h"
 
-void Camera::Render(const Scene* scene) {
+void Camera::Render(const Scene* scene, std::vector<uint32_t> &framebuffer) {
     Initialize();
     //std::string filename = "out" + std::to_string(fileIndex) + ".ppm";
     //std::ofstream ppmFile(filename, std::ios::out);

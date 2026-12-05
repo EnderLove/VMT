@@ -9,9 +9,6 @@
 #include "material.h"
 #include <string>
 
-//const double ASPECT_RATIO = 16.0 / 9.0;
-//const int IMG_WIDTH  = 512;
-
 class Camera {
 public:
     double aspectRatio = 1.0;
@@ -28,7 +25,7 @@ public:
     double focusDistance = 10;
 
 public:
-    void Render(const Scene* scene);
+    void Render(const Scene* scene, std::vector<uint32_t> &framebuffer);
 
 private:
     void Initialize();
