@@ -1,14 +1,13 @@
+#include <SDL3/SDL.h>
 #include <thread>
 
 #include "scene.h"
 #include "camera.h"
 #include "clock.h"
 
-#include <SDL3/SDL.h>
-
-#define SCR_ASPECTRATIO 1.777
-#define SCR_WIDTH 1280
-#define SCR_HEIGHT 720
+const float SCR_ASPECTRATIO = 1.777;
+const int SCR_WIDTH = 2560;
+const int SCR_HEIGHT = SCR_WIDTH / SCR_ASPECTRATIO;
 
 static uint32_t shade_pixel(int x, int y, int width, int height) {
     uint8_t r = static_cast<uint8_t>((255 * x) / (width - 1));
@@ -49,7 +48,7 @@ int main(){
     //camera.aspectRatio     = 2.34;
     camera.aspectRatio = SCR_ASPECTRATIO;
     camera.imageWidth = SCR_WIDTH;
-    camera.samplesPerPixel = 500;
+    camera.samplesPerPixel = 100;
     camera.maxDepth = 50;
 
     camera.vfov = 20;
@@ -61,7 +60,7 @@ int main(){
     camera.defocusAngle = 0.6;
     camera.focusDistance = 20.0;
 
-    Scene* scene = new RtiowScene();
+    Scene* scene = new PoolScene();
 
     uint16_t numThreads = std::thread::hardware_concurrency();
     if (numThreads == 0) numThreads = 4;
@@ -96,6 +95,9 @@ int main(){
         SDL_Event event;
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
+                running = false;
+            }
+            if (event.key.key == SDLK_ESCAPE) {
                 running = false;
             }
         }
