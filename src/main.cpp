@@ -48,7 +48,7 @@ int main(){
     //camera.aspectRatio     = 2.34;
     camera.aspectRatio = SCR_ASPECTRATIO;
     camera.imageWidth = SCR_WIDTH;
-    camera.samplesPerPixel = 100;
+    camera.samplesPerPixel = 50;
     camera.maxDepth = 50;
 
     camera.vfov = 20;
@@ -60,7 +60,7 @@ int main(){
     camera.defocusAngle = 0.6;
     camera.focusDistance = 20.0;
 
-    Scene* scene = new PoolScene();
+    Scene* scene = new RtiowScene();
 
     uint16_t numThreads = std::thread::hardware_concurrency();
     if (numThreads == 0) numThreads = 4;

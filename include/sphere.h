@@ -8,13 +8,13 @@
 
 class Sphere : public Hittable {
 public:
-    Sphere(const vec3& staticCenter, double radius, Material* material) : 
+    Sphere(const vec3& staticCenter, double radius, std::shared_ptr<Material>material) : 
         center(staticCenter, vec3(0, 0, 0)), radius(std::fmax(0, radius)), material(material), dynamic(false) {
             vec3 rvec = vec3(radius, radius, radius);
             bbox = aabb(staticCenter - rvec, staticCenter + rvec);
         }
 
-    Sphere(const vec3& center1, const vec3& center2, double radius, Material* material) : 
+    Sphere(const vec3& center1, const vec3& center2, double radius, std::shared_ptr<Material>material) : 
         center(center1, center2 - center1), radius(std::fmax(0, radius)), material(material), dynamic(true) {
             vec3 rvec = vec3(radius, radius, radius);
             aabb box1(center.pointAt(0) - rvec, center.pointAt(0) + rvec);
@@ -61,7 +61,7 @@ public:
 private:
     ray center;
     double radius;
-    Material* material;
+    std::shared_ptr<Material> material;
     bool dynamic;
     aabb bbox;
 };

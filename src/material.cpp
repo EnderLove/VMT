@@ -6,7 +6,7 @@ bool Lambertian::Scatter(const ray& rayIn, const HitRecord& record, vec3& attenu
     if (scatteredDirection.NearZero()) scatteredDirection = record.normal;
 
     scattered = ray(record.point, scatteredDirection, rayIn.time());
-    attenuation = albedo;
+    attenuation = tex_->value(record.u, record.v, record.point); 
     return true;
 }
 

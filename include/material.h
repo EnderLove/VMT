@@ -4,6 +4,7 @@
 #include "hittable.h"
 #include "rtgeneral.h"
 #include "vec3.h"
+#include "texture.h"
 
 class Material {
 public:
@@ -17,11 +18,13 @@ public:
 
 class Lambertian : public Material {
 public:
-    Lambertian(const vec3 albedo) : albedo(albedo) {}
+    Lambertian(const color& albedo) : tex_(std::make_shared<SolidColor>(albedo)) {}
+    Lambertian(std::shared_ptr<Texture> tex) : tex_(tex) {}
     virtual bool Scatter(const ray& rayIn, const HitRecord& record, vec3& attenuation, ray& scattered) const override;
 
 private:
     vec3 albedo;
+    std::shared_ptr<Texture> tex_;
 };
 
 class Metal : public Material {

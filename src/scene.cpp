@@ -3,14 +3,16 @@
 #include "clock.h"
 
 RtiowScene::RtiowScene() {
-    Material* ground_material = new Lambertian(color(0.5, 0.5, 0.5));
-    Material* material1       = new Dielectric(vec3(1.0, 1.0, 1.0), 1.5);
-    Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
-    Material* material3       = new Metal(color(0.7, 0.6, 0.5), 0.0);
+    auto ground_material = std::make_shared<Lambertian>(color(0.5, 0.5, 0.5));
+    auto material1       = std::make_shared<Dielectric>(vec3(1.0, 1.0, 1.0), 1.5);
+    auto material2       = std::make_shared<Lambertian>(color(0.4, 0.2, 0.1));
+    auto material3       = std::make_shared<Metal>(color(0.7, 0.6, 0.5), 0.0);
 
-    Material* light  = new DiffuseLight(vec3(1.0, 1.0, 1.0));
+    auto checker = std::make_shared<CheckerTexture>(1.0, color(0.0, 0.0, 0.0), color(1.0, 1.0, 1.0));
 
-    world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, ground_material));
+    auto light  = std::make_shared<DiffuseLight>(vec3(1.0, 1.0, 1.0));
+
+    world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, std::make_shared<Lambertian>(checker)));
 
     for (int a = -11; a < 11; a++) {
         for (int b = -11; b < 11; b++) {
@@ -18,22 +20,22 @@ RtiowScene::RtiowScene() {
             vec3 center(a + 0.9 * RandomDouble(), 0.2, b + 0.9 * RandomDouble());
 
             if ((center - vec3(4, 0.2, 0)).Length() > 0.9) {
-                Material* sphere_material;
+                std::shared_ptr<Material> sphere_material;
 
                 if (choose_mat < 0.8) {
                     // diffuse
                     auto albedo = color::random() * color::random();
-                    sphere_material = new Lambertian(albedo);
+                    sphere_material = std::make_shared<Lambertian>(albedo);
                     world_->Add(std::make_shared<Sphere>(center, 0.2, sphere_material));
                 } else if (choose_mat < 0.95) {
                     // metal
                     auto albedo = color::random(0.5, 1);
                     auto fuzz = RandomDouble(0, 0.5);
-                    sphere_material = new Metal(albedo, fuzz);
+                    sphere_material = std::make_shared<Metal>(albedo, fuzz);
                     world_->Add(std::make_shared<Sphere>(center, 0.2, sphere_material));
                 } else {
                     // glass
-                    sphere_material = new Dielectric(vec3(1.0, 1.0, 1.0), 1.5);
+                    sphere_material = std::make_shared<Dielectric>(vec3(1.0, 1.0, 1.0), 1.5);
                     world_->Add(std::make_shared<Sphere>(center, 0.2, sphere_material));
                 }
             }
@@ -54,20 +56,22 @@ RtiowScene::RtiowScene() {
 }
 
 TestScene::TestScene() {
-    Material* ground_material = new Lambertian(color(0.9, 0.9, 0.9));
-    Material* material1       = new Dielectric(vec3(1.0, 1.0, 1.0), 1.5);
-    Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
-    Material* material3       = new Metal(color(0.7, 0.6, 0.5), 0.0);
+    auto ground_material = std::make_shared<Lambertian>(color(0.9, 0.9, 0.9));
+    auto material1       = std::make_shared<Dielectric>(vec3(1.0, 1.0, 1.0), 1.5);
+    auto material2       = std::make_shared<Lambertian>(color(0.4, 0.2, 0.1));
+    auto material3       = std::make_shared<Metal>(color(0.7, 0.6, 0.5), 0.0);
 
-    Material* light = new  DiffuseLight(vec3(1.0f, 1.0f, 1.0f));
+    auto checker = std::make_shared<CheckerTexture>(1.0, color(0.0, 0.0, 0.0), color(0.9, 0.9, 0.9));
 
-    Material* materialBlue   = new Lambertian(color(0.0, 0.0, 1.0));
-    Material* materialRed    = new Lambertian(color(1.0, 1.0, 0.0));
-    Material* materialGreen  = new Lambertian(color(0.0, 1.0, 0.0));
-    Material* materialViolet = new Lambertian(color(1.0, 0.0, 1.0));
-    Material* materialYellow = new Lambertian(color(1.0, 1.0, 0.0));
+    auto light = std::make_shared<DiffuseLight>(vec3(1.0f, 1.0f, 1.0f));
+
+    auto materialBlue   = std::make_shared<Lambertian>(color(0.0, 0.0, 1.0));
+    auto materialRed    = std::make_shared<Lambertian>(color(1.0, 1.0, 0.0));
+    auto materialGreen  = std::make_shared<Lambertian>(color(0.0, 1.0, 0.0));
+    auto materialViolet = std::make_shared<Lambertian>(color(1.0, 0.0, 1.0));
+    auto materialYellow = std::make_shared<Lambertian>(color(1.0, 1.0, 0.0));
     
-    world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, ground_material));
+    world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, std::make_shared<Lambertian>(checker)));
     world_->Add(std::make_shared<Sphere>(vec3(0,20,-10), 15, light));
 
     world_->Add(std::make_shared<Sphere>(vec3(4, 1, 0), 1.0, material1));
@@ -77,7 +81,6 @@ TestScene::TestScene() {
     world_->Add(std::make_shared<Sphere>(vec3(8, 1, 0), 1.0, materialYellow));
     world_->Add(std::make_shared<Sphere>(vec3(-12, 1, 0), 1.0, materialViolet));
     world_->Add(std::make_shared<Sphere>(vec3(-16, 1, 0), 1.0, materialRed));
-    //world_->Add(new Sphere(vec3(4, 1, 0), 1.0, material3));
 
     *world_ = HittableList(std::make_shared<BVHNode>(*world_));
 }
@@ -92,17 +95,17 @@ TestScene::TestScene() {
 */
 
 PoolScene::PoolScene() {
-    Material* ground_material = new Lambertian(color(0.0, 0.50, 0.37));
-    Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
+    auto ground_material = std::make_shared<Lambertian>(color(0.0, 0.50, 0.37));
+    auto material2       = std::make_shared<Lambertian>(color(0.4, 0.2, 0.1));
 
-    Material* light = new  DiffuseLight(vec3(0.9, 0.9, 0.8));
+    auto light = std::make_shared<DiffuseLight>(vec3(0.9, 0.9, 0.8));
 
-    //Material* materialWhite  = new Resin(color(0.9, 0.9, 0.9));
-    Material* materialWhite  = new Resin(color(1.0, 1.0, 1.0));
-    Material* materialBlack  = new Resin(color(0.0, 0.0, 0.0));
-    Material* materialYellow = new Resin(color(0.9, 0.9, 0.0));
-    Material* materialRed    = new Resin(color(0.9, 0.0, 0.0));
-    Material* materialBlue   = new Resin(color(0.0, 0.0, 0.9));
+    //auto materialWhite  = new Resin(color(0.9, 0.9, 0.9));
+    auto materialWhite  = std::make_shared<Resin>(color(1.0, 1.0, 1.0));
+    auto materialBlack  = std::make_shared<Resin>(color(0.0, 0.0, 0.0));
+    auto materialYellow = std::make_shared<Resin>(color(0.9, 0.9, 0.0));
+    auto materialRed    = std::make_shared<Resin>(color(0.9, 0.0, 0.0));
+    auto materialBlue   = std::make_shared<Resin>(color(0.0, 0.0, 0.9));
     
     world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, ground_material));
     world_->Add(std::make_shared<Sphere>(vec3(0,20,-10), 14, light));
@@ -140,13 +143,13 @@ PoolScene::PoolScene() {
 */
 
 MotionScene::MotionScene() {
-    Material* ground_material = new Lambertian(color(0.0, 0.10, 0.07));
-    Material* material2       = new Lambertian(color(0.4, 0.2, 0.1));
+    auto ground_material = std::make_shared<Lambertian>(color(0.0, 0.10, 0.07));
+    auto material2       = std::make_shared<Lambertian>(color(0.4, 0.2, 0.1));
 
-    Material* light = new  DiffuseLight(vec3(0.9, 0.9, 0.8));
+    auto light = std::make_shared<DiffuseLight>(vec3(0.9, 0.9, 0.8));
     world_->Add(std::make_shared<Sphere>(vec3(10, 25,10), 15, light));
 
-    Material* materialWhite  = new Resin(color(1.0, 1.0, 1.0));
+    auto materialWhite  = std::make_shared<Resin>(color(1.0, 1.0, 1.0));
     
     world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, ground_material));
 
