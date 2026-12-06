@@ -11,8 +11,10 @@ class HitRecord {
 public:
     vec3 point;
     vec3 normal;
-    Material* material; // reference to the material of the object 
+    std::shared_ptr<Material> material; // reference to the material of the object 
     double t;
+    double u;
+    double v;
     bool frontFace;
 
     void SetFaceNormal(const ray& ray, const vec3& outwardNormal){
