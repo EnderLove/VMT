@@ -14,8 +14,8 @@ RtiowScene::RtiowScene() {
 
     world_->Add(std::make_shared<Sphere>(vec3(0,-1000,0), 1000, std::make_shared<Lambertian>(checker)));
 
-    for (int a = -11; a < 11; a++) {
-        for (int b = -11; b < 11; b++) {
+    for (int a = -6; a < 6; a++) {
+        for (int b = -6; b < 6; b++) {
             auto choose_mat = RandomDouble();
             vec3 center(a + 0.9 * RandomDouble(), 0.2, b + 0.9 * RandomDouble());
 
@@ -83,6 +83,14 @@ TestScene::TestScene() {
     world_->Add(std::make_shared<Sphere>(vec3(-16, 1, 0), 1.0, materialRed));
 
     *world_ = HittableList(std::make_shared<BVHNode>(*world_));
+}
+
+CheckeredSpheresScene::CheckeredSpheresScene() {
+
+    auto checker = std::make_shared<CheckerTexture>(0.32, color(.2, .3, .1), color(.9, .9, .9));
+
+    world_->Add(std::make_shared<Sphere>(vec3(0, -10, 0), 10, std::make_shared<Lambertian>(checker)));
+    world_->Add(std::make_shared<Sphere>(vec3(0, 10, 0), 10 , std::make_shared<Lambertian>(checker)));
 }
 
 /*

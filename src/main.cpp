@@ -10,7 +10,7 @@ const int SCR_WIDTH = 2560;
 const int SCR_HEIGHT = SCR_WIDTH / SCR_ASPECTRATIO;
 
 static uint32_t shade_pixel(int x, int y, int width, int height) {
-    uint8_t r = static_cast<uint8_t>((255 * x) / (width - 1));
+    uint8_t r = static_cast<uint8_t>((255 * x) / (width  - 1));
     uint8_t g = static_cast<uint8_t>((255 * y) / (height - 1));
     uint8_t b = 140;
     return rgba(r, g, b);
@@ -83,7 +83,7 @@ int main(){
         int startRow = currentRow;
         int endRow = startRow + rowForThreads;
         currentRow = endRow;
-
+    
         workers.emplace_back([&, startRow, endRow]() {
             camera.Render(scene, std::ref(framebuffer), startRow, endRow);
             completedWorkers.fetch_add(1, std::memory_order_release);

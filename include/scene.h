@@ -26,5 +26,6 @@ SCENE(RtiowScene);
 SCENE(TestScene);
 SCENE(PoolScene);
 SCENE(MotionScene);
+SCENE(CheckeredSpheresScene)
 
 #endif // SCENE_H!
